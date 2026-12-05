@@ -1,0 +1,621 @@
+{
+  "quantlibVersion": "1.38",
+  "vectors": [
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-25"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-26"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-06-02"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-05-30"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-05-30"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-05-31"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-15"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-15"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-15"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-15"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-12-01"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-11-28"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-11-28"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-11-30"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-25"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-25"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-25"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-25"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-02-02"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-01-30"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-01-30"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-01-31"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-03-02"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-02-27"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-02-27"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-02-28"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "FOLLOWING",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-02"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-02"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "PRECEDING",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-02"
+    },
+    {
+      "calendarId": "WEEKEND_ONLY",
+      "convention": "UNADJUSTED",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-02"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "friday_before_republic_day_weekend",
+      "inputDate": "2025-01-24",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "saturday_before_republic_day_sunday",
+      "inputDate": "2025-01-25",
+      "adjustedDate": "2025-01-25"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-27"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-24"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "sunday_and_republic_day",
+      "inputDate": "2025-01-26",
+      "adjustedDate": "2025-01-26"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-06-02"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-05-30"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-05-30"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "saturday_at_month_end",
+      "inputDate": "2025-05-31",
+      "adjustedDate": "2025-05-31"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-18"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-18"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-14"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "friday_independence_day_holiday",
+      "inputDate": "2025-08-15",
+      "adjustedDate": "2025-08-15"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-12-01"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-11-28"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-11-28"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "sunday_at_month_end",
+      "inputDate": "2025-11-30",
+      "adjustedDate": "2025-11-30"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-26"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-26"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-24"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "thursday_christmas_holiday",
+      "inputDate": "2025-12-25",
+      "adjustedDate": "2025-12-25"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-02-02"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-01-30"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-01-30"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "saturday_jan_month_end",
+      "inputDate": "2026-01-31",
+      "adjustedDate": "2026-01-31"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-03-02"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-02-27"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-02-27"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "saturday_feb_nonleap_month_end",
+      "inputDate": "2026-02-28",
+      "adjustedDate": "2026-02-28"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "thursday_leap_day_business_day",
+      "inputDate": "2024-02-29",
+      "adjustedDate": "2024-02-29"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "FOLLOWING",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-05"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "MODIFIED_FOLLOWING",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-05"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "PRECEDING",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-01"
+    },
+    {
+      "calendarId": "IN_SAMPLE",
+      "convention": "UNADJUSTED",
+      "label": "friday_gandhi_jayanti_before_weekend",
+      "inputDate": "2026-10-02",
+      "adjustedDate": "2026-10-02"
+    }
+  ]
+}

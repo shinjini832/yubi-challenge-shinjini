@@ -1,0 +1,1145 @@
+{
+  "quantlibVersion": "1.38",
+  "vectors": [
+    {
+      "label": "feb28_to_mar31_nonleap",
+      "convention": "THIRTY_360_US",
+      "start": "2023-02-28",
+      "end": "2023-03-31",
+      "refStart": "2023-02-28",
+      "refEnd": "2023-08-28",
+      "dayCount": 31,
+      "yearFraction": 0.086111111111111
+    },
+    {
+      "label": "feb28_to_mar31_nonleap",
+      "convention": "THIRTY_E_360",
+      "start": "2023-02-28",
+      "end": "2023-03-31",
+      "refStart": "2023-02-28",
+      "refEnd": "2023-08-28",
+      "dayCount": 32,
+      "yearFraction": 0.088888888888889
+    },
+    {
+      "label": "feb28_to_mar31_nonleap",
+      "convention": "ACT_360",
+      "start": "2023-02-28",
+      "end": "2023-03-31",
+      "refStart": "2023-02-28",
+      "refEnd": "2023-08-28",
+      "dayCount": 31,
+      "yearFraction": 0.086111111111111
+    },
+    {
+      "label": "feb28_to_mar31_nonleap",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-02-28",
+      "end": "2023-03-31",
+      "refStart": "2023-02-28",
+      "refEnd": "2023-08-28",
+      "dayCount": 31,
+      "yearFraction": 0.084931506849315
+    },
+    {
+      "label": "feb28_to_mar31_nonleap",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-02-28",
+      "end": "2023-03-31",
+      "refStart": "2023-02-28",
+      "refEnd": "2023-08-28",
+      "dayCount": 31,
+      "yearFraction": 0.084931506849315
+    },
+    {
+      "label": "feb28_to_mar31_nonleap",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-02-28",
+      "end": "2023-03-31",
+      "refStart": "2023-02-28",
+      "refEnd": "2023-08-28",
+      "dayCount": 31,
+      "yearFraction": 0.085635359116022
+    },
+    {
+      "label": "feb29_to_mar31_leap",
+      "convention": "THIRTY_360_US",
+      "start": "2024-02-29",
+      "end": "2024-03-31",
+      "refStart": "2024-02-29",
+      "refEnd": "2024-08-29",
+      "dayCount": 31,
+      "yearFraction": 0.086111111111111
+    },
+    {
+      "label": "feb29_to_mar31_leap",
+      "convention": "THIRTY_E_360",
+      "start": "2024-02-29",
+      "end": "2024-03-31",
+      "refStart": "2024-02-29",
+      "refEnd": "2024-08-29",
+      "dayCount": 31,
+      "yearFraction": 0.086111111111111
+    },
+    {
+      "label": "feb29_to_mar31_leap",
+      "convention": "ACT_360",
+      "start": "2024-02-29",
+      "end": "2024-03-31",
+      "refStart": "2024-02-29",
+      "refEnd": "2024-08-29",
+      "dayCount": 31,
+      "yearFraction": 0.086111111111111
+    },
+    {
+      "label": "feb29_to_mar31_leap",
+      "convention": "ACT_365_FIXED",
+      "start": "2024-02-29",
+      "end": "2024-03-31",
+      "refStart": "2024-02-29",
+      "refEnd": "2024-08-29",
+      "dayCount": 31,
+      "yearFraction": 0.084931506849315
+    },
+    {
+      "label": "feb29_to_mar31_leap",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2024-02-29",
+      "end": "2024-03-31",
+      "refStart": "2024-02-29",
+      "refEnd": "2024-08-29",
+      "dayCount": 31,
+      "yearFraction": 0.084699453551913
+    },
+    {
+      "label": "feb29_to_mar31_leap",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2024-02-29",
+      "end": "2024-03-31",
+      "refStart": "2024-02-29",
+      "refEnd": "2024-08-29",
+      "dayCount": 31,
+      "yearFraction": 0.085164835164835
+    },
+    {
+      "label": "leap_feb29_to_feb28",
+      "convention": "THIRTY_360_US",
+      "start": "2024-02-29",
+      "end": "2025-02-28",
+      "refStart": "2024-02-29",
+      "refEnd": "2025-02-28",
+      "dayCount": 360,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "leap_feb29_to_feb28",
+      "convention": "THIRTY_E_360",
+      "start": "2024-02-29",
+      "end": "2025-02-28",
+      "refStart": "2024-02-29",
+      "refEnd": "2025-02-28",
+      "dayCount": 359,
+      "yearFraction": 0.997222222222222
+    },
+    {
+      "label": "leap_feb29_to_feb28",
+      "convention": "ACT_360",
+      "start": "2024-02-29",
+      "end": "2025-02-28",
+      "refStart": "2024-02-29",
+      "refEnd": "2025-02-28",
+      "dayCount": 365,
+      "yearFraction": 1.013888888888889
+    },
+    {
+      "label": "leap_feb29_to_feb28",
+      "convention": "ACT_365_FIXED",
+      "start": "2024-02-29",
+      "end": "2025-02-28",
+      "refStart": "2024-02-29",
+      "refEnd": "2025-02-28",
+      "dayCount": 365,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "leap_feb29_to_feb28",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2024-02-29",
+      "end": "2025-02-28",
+      "refStart": "2024-02-29",
+      "refEnd": "2025-02-28",
+      "dayCount": 365,
+      "yearFraction": 0.997701923796691
+    },
+    {
+      "label": "leap_feb29_to_feb28",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2024-02-29",
+      "end": "2025-02-28",
+      "refStart": "2024-02-29",
+      "refEnd": "2025-02-28",
+      "dayCount": 365,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "nonleap_feb28_to_leap_feb29",
+      "convention": "THIRTY_360_US",
+      "start": "2023-02-28",
+      "end": "2024-02-29",
+      "refStart": "2023-02-28",
+      "refEnd": "2024-02-29",
+      "dayCount": 360,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "nonleap_feb28_to_leap_feb29",
+      "convention": "THIRTY_E_360",
+      "start": "2023-02-28",
+      "end": "2024-02-29",
+      "refStart": "2023-02-28",
+      "refEnd": "2024-02-29",
+      "dayCount": 361,
+      "yearFraction": 1.002777777777778
+    },
+    {
+      "label": "nonleap_feb28_to_leap_feb29",
+      "convention": "ACT_360",
+      "start": "2023-02-28",
+      "end": "2024-02-29",
+      "refStart": "2023-02-28",
+      "refEnd": "2024-02-29",
+      "dayCount": 366,
+      "yearFraction": 1.016666666666667
+    },
+    {
+      "label": "nonleap_feb28_to_leap_feb29",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-02-28",
+      "end": "2024-02-29",
+      "refStart": "2023-02-28",
+      "refEnd": "2024-02-29",
+      "dayCount": 366,
+      "yearFraction": 1.002739726027397
+    },
+    {
+      "label": "nonleap_feb28_to_leap_feb29",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-02-28",
+      "end": "2024-02-29",
+      "refStart": "2023-02-28",
+      "refEnd": "2024-02-29",
+      "dayCount": 366,
+      "yearFraction": 1.002298076203309
+    },
+    {
+      "label": "nonleap_feb28_to_leap_feb29",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-02-28",
+      "end": "2024-02-29",
+      "refStart": "2023-02-28",
+      "refEnd": "2024-02-29",
+      "dayCount": 366,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "jan31_to_feb28",
+      "convention": "THIRTY_360_US",
+      "start": "2023-01-31",
+      "end": "2023-02-28",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 28,
+      "yearFraction": 0.077777777777778
+    },
+    {
+      "label": "jan31_to_feb28",
+      "convention": "THIRTY_E_360",
+      "start": "2023-01-31",
+      "end": "2023-02-28",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 28,
+      "yearFraction": 0.077777777777778
+    },
+    {
+      "label": "jan31_to_feb28",
+      "convention": "ACT_360",
+      "start": "2023-01-31",
+      "end": "2023-02-28",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 28,
+      "yearFraction": 0.077777777777778
+    },
+    {
+      "label": "jan31_to_feb28",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-01-31",
+      "end": "2023-02-28",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 28,
+      "yearFraction": 0.076712328767123
+    },
+    {
+      "label": "jan31_to_feb28",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-01-31",
+      "end": "2023-02-28",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 28,
+      "yearFraction": 0.076712328767123
+    },
+    {
+      "label": "jan31_to_feb28",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-01-31",
+      "end": "2023-02-28",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 28,
+      "yearFraction": 0.077348066298343
+    },
+    {
+      "label": "jan31_to_feb29",
+      "convention": "THIRTY_360_US",
+      "start": "2024-01-31",
+      "end": "2024-02-29",
+      "refStart": "2024-01-31",
+      "refEnd": "2024-07-31",
+      "dayCount": 29,
+      "yearFraction": 0.080555555555556
+    },
+    {
+      "label": "jan31_to_feb29",
+      "convention": "THIRTY_E_360",
+      "start": "2024-01-31",
+      "end": "2024-02-29",
+      "refStart": "2024-01-31",
+      "refEnd": "2024-07-31",
+      "dayCount": 29,
+      "yearFraction": 0.080555555555556
+    },
+    {
+      "label": "jan31_to_feb29",
+      "convention": "ACT_360",
+      "start": "2024-01-31",
+      "end": "2024-02-29",
+      "refStart": "2024-01-31",
+      "refEnd": "2024-07-31",
+      "dayCount": 29,
+      "yearFraction": 0.080555555555556
+    },
+    {
+      "label": "jan31_to_feb29",
+      "convention": "ACT_365_FIXED",
+      "start": "2024-01-31",
+      "end": "2024-02-29",
+      "refStart": "2024-01-31",
+      "refEnd": "2024-07-31",
+      "dayCount": 29,
+      "yearFraction": 0.079452054794521
+    },
+    {
+      "label": "jan31_to_feb29",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2024-01-31",
+      "end": "2024-02-29",
+      "refStart": "2024-01-31",
+      "refEnd": "2024-07-31",
+      "dayCount": 29,
+      "yearFraction": 0.079234972677596
+    },
+    {
+      "label": "jan31_to_feb29",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2024-01-31",
+      "end": "2024-02-29",
+      "refStart": "2024-01-31",
+      "refEnd": "2024-07-31",
+      "dayCount": 29,
+      "yearFraction": 0.07967032967033
+    },
+    {
+      "label": "jan31_to_mar31",
+      "convention": "THIRTY_360_US",
+      "start": "2023-01-31",
+      "end": "2023-03-31",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 60,
+      "yearFraction": 0.166666666666667
+    },
+    {
+      "label": "jan31_to_mar31",
+      "convention": "THIRTY_E_360",
+      "start": "2023-01-31",
+      "end": "2023-03-31",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 60,
+      "yearFraction": 0.166666666666667
+    },
+    {
+      "label": "jan31_to_mar31",
+      "convention": "ACT_360",
+      "start": "2023-01-31",
+      "end": "2023-03-31",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 59,
+      "yearFraction": 0.163888888888889
+    },
+    {
+      "label": "jan31_to_mar31",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-01-31",
+      "end": "2023-03-31",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 59,
+      "yearFraction": 0.161643835616438
+    },
+    {
+      "label": "jan31_to_mar31",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-01-31",
+      "end": "2023-03-31",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 59,
+      "yearFraction": 0.161643835616438
+    },
+    {
+      "label": "jan31_to_mar31",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-01-31",
+      "end": "2023-03-31",
+      "refStart": "2023-01-31",
+      "refEnd": "2023-07-31",
+      "dayCount": 59,
+      "yearFraction": 0.162983425414365
+    },
+    {
+      "label": "apr30_to_may31",
+      "convention": "THIRTY_360_US",
+      "start": "2023-04-30",
+      "end": "2023-05-31",
+      "refStart": "2023-04-30",
+      "refEnd": "2023-10-30",
+      "dayCount": 30,
+      "yearFraction": 0.083333333333333
+    },
+    {
+      "label": "apr30_to_may31",
+      "convention": "THIRTY_E_360",
+      "start": "2023-04-30",
+      "end": "2023-05-31",
+      "refStart": "2023-04-30",
+      "refEnd": "2023-10-30",
+      "dayCount": 30,
+      "yearFraction": 0.083333333333333
+    },
+    {
+      "label": "apr30_to_may31",
+      "convention": "ACT_360",
+      "start": "2023-04-30",
+      "end": "2023-05-31",
+      "refStart": "2023-04-30",
+      "refEnd": "2023-10-30",
+      "dayCount": 31,
+      "yearFraction": 0.086111111111111
+    },
+    {
+      "label": "apr30_to_may31",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-04-30",
+      "end": "2023-05-31",
+      "refStart": "2023-04-30",
+      "refEnd": "2023-10-30",
+      "dayCount": 31,
+      "yearFraction": 0.084931506849315
+    },
+    {
+      "label": "apr30_to_may31",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-04-30",
+      "end": "2023-05-31",
+      "refStart": "2023-04-30",
+      "refEnd": "2023-10-30",
+      "dayCount": 31,
+      "yearFraction": 0.084931506849315
+    },
+    {
+      "label": "apr30_to_may31",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-04-30",
+      "end": "2023-05-31",
+      "refStart": "2023-04-30",
+      "refEnd": "2023-10-30",
+      "dayCount": 31,
+      "yearFraction": 0.084699453551913
+    },
+    {
+      "label": "may31_to_jun30",
+      "convention": "THIRTY_360_US",
+      "start": "2023-05-31",
+      "end": "2023-06-30",
+      "refStart": "2023-05-31",
+      "refEnd": "2023-11-30",
+      "dayCount": 30,
+      "yearFraction": 0.083333333333333
+    },
+    {
+      "label": "may31_to_jun30",
+      "convention": "THIRTY_E_360",
+      "start": "2023-05-31",
+      "end": "2023-06-30",
+      "refStart": "2023-05-31",
+      "refEnd": "2023-11-30",
+      "dayCount": 30,
+      "yearFraction": 0.083333333333333
+    },
+    {
+      "label": "may31_to_jun30",
+      "convention": "ACT_360",
+      "start": "2023-05-31",
+      "end": "2023-06-30",
+      "refStart": "2023-05-31",
+      "refEnd": "2023-11-30",
+      "dayCount": 30,
+      "yearFraction": 0.083333333333333
+    },
+    {
+      "label": "may31_to_jun30",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-05-31",
+      "end": "2023-06-30",
+      "refStart": "2023-05-31",
+      "refEnd": "2023-11-30",
+      "dayCount": 30,
+      "yearFraction": 0.082191780821918
+    },
+    {
+      "label": "may31_to_jun30",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-05-31",
+      "end": "2023-06-30",
+      "refStart": "2023-05-31",
+      "refEnd": "2023-11-30",
+      "dayCount": 30,
+      "yearFraction": 0.082191780821918
+    },
+    {
+      "label": "may31_to_jun30",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-05-31",
+      "end": "2023-06-30",
+      "refStart": "2023-05-31",
+      "refEnd": "2023-11-30",
+      "dayCount": 30,
+      "yearFraction": 0.081967213114754
+    },
+    {
+      "label": "day30_to_day31",
+      "convention": "THIRTY_360_US",
+      "start": "2023-05-30",
+      "end": "2023-08-31",
+      "refStart": "2023-05-30",
+      "refEnd": "2023-11-30",
+      "dayCount": 90,
+      "yearFraction": 0.25
+    },
+    {
+      "label": "day30_to_day31",
+      "convention": "THIRTY_E_360",
+      "start": "2023-05-30",
+      "end": "2023-08-31",
+      "refStart": "2023-05-30",
+      "refEnd": "2023-11-30",
+      "dayCount": 90,
+      "yearFraction": 0.25
+    },
+    {
+      "label": "day30_to_day31",
+      "convention": "ACT_360",
+      "start": "2023-05-30",
+      "end": "2023-08-31",
+      "refStart": "2023-05-30",
+      "refEnd": "2023-11-30",
+      "dayCount": 93,
+      "yearFraction": 0.258333333333333
+    },
+    {
+      "label": "day30_to_day31",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-05-30",
+      "end": "2023-08-31",
+      "refStart": "2023-05-30",
+      "refEnd": "2023-11-30",
+      "dayCount": 93,
+      "yearFraction": 0.254794520547945
+    },
+    {
+      "label": "day30_to_day31",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-05-30",
+      "end": "2023-08-31",
+      "refStart": "2023-05-30",
+      "refEnd": "2023-11-30",
+      "dayCount": 93,
+      "yearFraction": 0.254794520547945
+    },
+    {
+      "label": "day30_to_day31",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-05-30",
+      "end": "2023-08-31",
+      "refStart": "2023-05-30",
+      "refEnd": "2023-11-30",
+      "dayCount": 93,
+      "yearFraction": 0.252717391304348
+    },
+    {
+      "label": "cross_year_into_leap",
+      "convention": "THIRTY_360_US",
+      "start": "2023-10-15",
+      "end": "2024-04-15",
+      "refStart": "2023-10-15",
+      "refEnd": "2024-04-15",
+      "dayCount": 180,
+      "yearFraction": 0.5
+    },
+    {
+      "label": "cross_year_into_leap",
+      "convention": "THIRTY_E_360",
+      "start": "2023-10-15",
+      "end": "2024-04-15",
+      "refStart": "2023-10-15",
+      "refEnd": "2024-04-15",
+      "dayCount": 180,
+      "yearFraction": 0.5
+    },
+    {
+      "label": "cross_year_into_leap",
+      "convention": "ACT_360",
+      "start": "2023-10-15",
+      "end": "2024-04-15",
+      "refStart": "2023-10-15",
+      "refEnd": "2024-04-15",
+      "dayCount": 183,
+      "yearFraction": 0.508333333333333
+    },
+    {
+      "label": "cross_year_into_leap",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-10-15",
+      "end": "2024-04-15",
+      "refStart": "2023-10-15",
+      "refEnd": "2024-04-15",
+      "dayCount": 183,
+      "yearFraction": 0.501369863013699
+    },
+    {
+      "label": "cross_year_into_leap",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-10-15",
+      "end": "2024-04-15",
+      "refStart": "2023-10-15",
+      "refEnd": "2024-04-15",
+      "dayCount": 183,
+      "yearFraction": 0.500583876038626
+    },
+    {
+      "label": "cross_year_into_leap",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-10-15",
+      "end": "2024-04-15",
+      "refStart": "2023-10-15",
+      "refEnd": "2024-04-15",
+      "dayCount": 183,
+      "yearFraction": 0.5
+    },
+    {
+      "label": "full_leap_year",
+      "convention": "THIRTY_360_US",
+      "start": "2024-01-01",
+      "end": "2025-01-01",
+      "refStart": "2024-01-01",
+      "refEnd": "2025-01-01",
+      "dayCount": 360,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "full_leap_year",
+      "convention": "THIRTY_E_360",
+      "start": "2024-01-01",
+      "end": "2025-01-01",
+      "refStart": "2024-01-01",
+      "refEnd": "2025-01-01",
+      "dayCount": 360,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "full_leap_year",
+      "convention": "ACT_360",
+      "start": "2024-01-01",
+      "end": "2025-01-01",
+      "refStart": "2024-01-01",
+      "refEnd": "2025-01-01",
+      "dayCount": 366,
+      "yearFraction": 1.016666666666667
+    },
+    {
+      "label": "full_leap_year",
+      "convention": "ACT_365_FIXED",
+      "start": "2024-01-01",
+      "end": "2025-01-01",
+      "refStart": "2024-01-01",
+      "refEnd": "2025-01-01",
+      "dayCount": 366,
+      "yearFraction": 1.002739726027397
+    },
+    {
+      "label": "full_leap_year",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2024-01-01",
+      "end": "2025-01-01",
+      "refStart": "2024-01-01",
+      "refEnd": "2025-01-01",
+      "dayCount": 366,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "full_leap_year",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2024-01-01",
+      "end": "2025-01-01",
+      "refStart": "2024-01-01",
+      "refEnd": "2025-01-01",
+      "dayCount": 366,
+      "yearFraction": 1.0
+    },
+    {
+      "label": "multi_year_spanning_leap",
+      "convention": "THIRTY_360_US",
+      "start": "2023-07-01",
+      "end": "2026-07-01",
+      "refStart": "2023-07-01",
+      "refEnd": "2024-07-01",
+      "dayCount": 1080,
+      "yearFraction": 3.0
+    },
+    {
+      "label": "multi_year_spanning_leap",
+      "convention": "THIRTY_E_360",
+      "start": "2023-07-01",
+      "end": "2026-07-01",
+      "refStart": "2023-07-01",
+      "refEnd": "2024-07-01",
+      "dayCount": 1080,
+      "yearFraction": 3.0
+    },
+    {
+      "label": "multi_year_spanning_leap",
+      "convention": "ACT_360",
+      "start": "2023-07-01",
+      "end": "2026-07-01",
+      "refStart": "2023-07-01",
+      "refEnd": "2024-07-01",
+      "dayCount": 1096,
+      "yearFraction": 3.044444444444444
+    },
+    {
+      "label": "multi_year_spanning_leap",
+      "convention": "ACT_365_FIXED",
+      "start": "2023-07-01",
+      "end": "2026-07-01",
+      "refStart": "2023-07-01",
+      "refEnd": "2024-07-01",
+      "dayCount": 1096,
+      "yearFraction": 3.002739726027397
+    },
+    {
+      "label": "multi_year_spanning_leap",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2023-07-01",
+      "end": "2026-07-01",
+      "refStart": "2023-07-01",
+      "refEnd": "2024-07-01",
+      "dayCount": 1096,
+      "yearFraction": 3.0
+    },
+    {
+      "label": "multi_year_spanning_leap",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2023-07-01",
+      "end": "2026-07-01",
+      "refStart": "2023-07-01",
+      "refEnd": "2024-07-01",
+      "dayCount": 1096,
+      "yearFraction": 3.0
+    },
+    {
+      "label": "accrued_subperiod",
+      "convention": "THIRTY_360_US",
+      "start": "2025-01-15",
+      "end": "2025-04-10",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 85,
+      "yearFraction": 0.236111111111111
+    },
+    {
+      "label": "accrued_subperiod",
+      "convention": "THIRTY_E_360",
+      "start": "2025-01-15",
+      "end": "2025-04-10",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 85,
+      "yearFraction": 0.236111111111111
+    },
+    {
+      "label": "accrued_subperiod",
+      "convention": "ACT_360",
+      "start": "2025-01-15",
+      "end": "2025-04-10",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 85,
+      "yearFraction": 0.236111111111111
+    },
+    {
+      "label": "accrued_subperiod",
+      "convention": "ACT_365_FIXED",
+      "start": "2025-01-15",
+      "end": "2025-04-10",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 85,
+      "yearFraction": 0.232876712328767
+    },
+    {
+      "label": "accrued_subperiod",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2025-01-15",
+      "end": "2025-04-10",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 85,
+      "yearFraction": 0.232876712328767
+    },
+    {
+      "label": "accrued_subperiod",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2025-01-15",
+      "end": "2025-04-10",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 85,
+      "yearFraction": 0.234806629834254
+    },
+    {
+      "label": "short_first_stub",
+      "convention": "THIRTY_360_US",
+      "start": "2025-03-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 134,
+      "yearFraction": 0.372222222222222
+    },
+    {
+      "label": "short_first_stub",
+      "convention": "THIRTY_E_360",
+      "start": "2025-03-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 134,
+      "yearFraction": 0.372222222222222
+    },
+    {
+      "label": "short_first_stub",
+      "convention": "ACT_360",
+      "start": "2025-03-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 136,
+      "yearFraction": 0.377777777777778
+    },
+    {
+      "label": "short_first_stub",
+      "convention": "ACT_365_FIXED",
+      "start": "2025-03-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 136,
+      "yearFraction": 0.372602739726027
+    },
+    {
+      "label": "short_first_stub",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2025-03-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 136,
+      "yearFraction": 0.372602739726027
+    },
+    {
+      "label": "short_first_stub",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2025-03-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 136,
+      "yearFraction": 0.375690607734807
+    },
+    {
+      "label": "long_first_stub_backwards",
+      "convention": "THIRTY_360_US",
+      "start": "2024-11-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 254,
+      "yearFraction": 0.705555555555556
+    },
+    {
+      "label": "long_first_stub_backwards",
+      "convention": "THIRTY_E_360",
+      "start": "2024-11-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 254,
+      "yearFraction": 0.705555555555556
+    },
+    {
+      "label": "long_first_stub_backwards",
+      "convention": "ACT_360",
+      "start": "2024-11-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 256,
+      "yearFraction": 0.711111111111111
+    },
+    {
+      "label": "long_first_stub_backwards",
+      "convention": "ACT_365_FIXED",
+      "start": "2024-11-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 256,
+      "yearFraction": 0.701369863013699
+    },
+    {
+      "label": "long_first_stub_backwards",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2024-11-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 256,
+      "yearFraction": 0.700913242009132
+    },
+    {
+      "label": "long_first_stub_backwards",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2024-11-01",
+      "end": "2025-07-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 256,
+      "yearFraction": 0.703804347826087
+    },
+    {
+      "label": "long_last_stub_forward",
+      "convention": "THIRTY_360_US",
+      "start": "2025-01-15",
+      "end": "2025-10-01",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 256,
+      "yearFraction": 0.711111111111111
+    },
+    {
+      "label": "long_last_stub_forward",
+      "convention": "THIRTY_E_360",
+      "start": "2025-01-15",
+      "end": "2025-10-01",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 256,
+      "yearFraction": 0.711111111111111
+    },
+    {
+      "label": "long_last_stub_forward",
+      "convention": "ACT_360",
+      "start": "2025-01-15",
+      "end": "2025-10-01",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 259,
+      "yearFraction": 0.719444444444444
+    },
+    {
+      "label": "long_last_stub_forward",
+      "convention": "ACT_365_FIXED",
+      "start": "2025-01-15",
+      "end": "2025-10-01",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 259,
+      "yearFraction": 0.70958904109589
+    },
+    {
+      "label": "long_last_stub_forward",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2025-01-15",
+      "end": "2025-10-01",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 259,
+      "yearFraction": 0.70958904109589
+    },
+    {
+      "label": "long_last_stub_forward",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2025-01-15",
+      "end": "2025-10-01",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 259,
+      "yearFraction": 0.71195652173913
+    },
+    {
+      "label": "zero_days_same_date",
+      "convention": "THIRTY_360_US",
+      "start": "2025-06-15",
+      "end": "2025-06-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 0,
+      "yearFraction": 0.0
+    },
+    {
+      "label": "zero_days_same_date",
+      "convention": "THIRTY_E_360",
+      "start": "2025-06-15",
+      "end": "2025-06-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 0,
+      "yearFraction": 0.0
+    },
+    {
+      "label": "zero_days_same_date",
+      "convention": "ACT_360",
+      "start": "2025-06-15",
+      "end": "2025-06-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 0,
+      "yearFraction": 0.0
+    },
+    {
+      "label": "zero_days_same_date",
+      "convention": "ACT_365_FIXED",
+      "start": "2025-06-15",
+      "end": "2025-06-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 0,
+      "yearFraction": 0.0
+    },
+    {
+      "label": "zero_days_same_date",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2025-06-15",
+      "end": "2025-06-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 0,
+      "yearFraction": 0.0
+    },
+    {
+      "label": "zero_days_same_date",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2025-06-15",
+      "end": "2025-06-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": 0,
+      "yearFraction": 0.0
+    },
+    {
+      "label": "reversed_dates",
+      "convention": "THIRTY_360_US",
+      "start": "2025-07-15",
+      "end": "2025-01-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": -180,
+      "yearFraction": -0.5
+    },
+    {
+      "label": "reversed_dates",
+      "convention": "THIRTY_E_360",
+      "start": "2025-07-15",
+      "end": "2025-01-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": -180,
+      "yearFraction": -0.5
+    },
+    {
+      "label": "reversed_dates",
+      "convention": "ACT_360",
+      "start": "2025-07-15",
+      "end": "2025-01-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": -181,
+      "yearFraction": -0.502777777777778
+    },
+    {
+      "label": "reversed_dates",
+      "convention": "ACT_365_FIXED",
+      "start": "2025-07-15",
+      "end": "2025-01-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": -181,
+      "yearFraction": -0.495890410958904
+    },
+    {
+      "label": "reversed_dates",
+      "convention": "ACT_ACT_ISDA",
+      "start": "2025-07-15",
+      "end": "2025-01-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": -181,
+      "yearFraction": -0.495890410958904
+    },
+    {
+      "label": "reversed_dates",
+      "convention": "ACT_ACT_ICMA",
+      "start": "2025-07-15",
+      "end": "2025-01-15",
+      "refStart": "2025-01-15",
+      "refEnd": "2025-07-15",
+      "dayCount": -181,
+      "yearFraction": -0.5
+    }
+  ]
+}
