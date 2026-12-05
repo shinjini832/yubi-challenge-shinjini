@@ -23,7 +23,7 @@ public class ScheduleService {
      */
     public static final long DEFAULT_MAX_CACHE_SIZE = 10_000L;
 
-    private final Cache<ScheduleCacheKey, List<CashFlow>> cache;
+    private final Cache<ScheduleCacheKey, CachedSchedule> cache;
     private final boolean cacheEnabled;
 
     /**
@@ -72,12 +72,17 @@ public class ScheduleService {
      * @return immutable cash-flow schedule
      */
     public List<CashFlow> generate(Bond bond) {
-        Objects.requireNonNull(bond, "bond must not be null");
-        if (!cacheEnabled) {
-            return generateUncached(bond);
-        }
-        ScheduleCacheKey key = ScheduleCacheKey.of(bond);
-        return cache.get(key, ignored -> ScheduleGenerator.generate(bond));
+        return getOrCompute(bond).cashFlows();
+    }
+
+    /**
+     * Returns the detailed cash-flow schedule (with reference periods) for {@code bond}.
+     *
+     * @param bond validated bond with resolved calendar
+     * @return immutable detailed cash-flow schedule
+     */
+    public List<ScheduledFlow> generateDetailed(Bond bond) {
+        return getOrCompute(bond).detailedFlows();
     }
 
     /**
@@ -89,6 +94,24 @@ public class ScheduleService {
     public List<CashFlow> generateUncached(Bond bond) {
         Objects.requireNonNull(bond, "bond must not be null");
         return ScheduleGenerator.generate(bond);
+    }
+
+    private CachedSchedule getOrCompute(Bond bond) {
+        Objects.requireNonNull(bond, "bond must not be null");
+        if (!cacheEnabled) {
+            return computeBundle(bond);
+        }
+        ScheduleCacheKey key = ScheduleCacheKey.of(bond);
+        return cache.get(key, ignored -> computeBundle(bond));
+    }
+
+    private static CachedSchedule computeBundle(Bond bond) {
+        List<ScheduledFlow> detailed = ScheduleGenerator.generateDetailed(bond);
+        List<CashFlow> flows = detailed.stream().map(ScheduledFlow::cashFlow).toList();
+        return new CachedSchedule(flows, detailed);
+    }
+
+    private record CachedSchedule(List<CashFlow> cashFlows, List<ScheduledFlow> detailedFlows) {
     }
 
     /**

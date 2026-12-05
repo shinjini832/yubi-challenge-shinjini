@@ -39,6 +39,19 @@ public final class ScheduleGenerator {
      * @return immutable cash-flow schedule ordered by strictly increasing payment dates
      */
     public static List<CashFlow> generate(Bond bond) {
+        return generateDetailed(bond).stream()
+                .map(ScheduledFlow::cashFlow)
+                .toList();
+    }
+
+    /**
+     * Generates the ordered, immutable list of {@link ScheduledFlow} entries (including reference periods)
+     * for {@code bond}.
+     *
+     * @param bond bond pairing a validated {@link TermSheet} and {@link HolidayCalendar}
+     * @return immutable detailed cash-flow schedule
+     */
+    public static List<ScheduledFlow> generateDetailed(Bond bond) {
         Objects.requireNonNull(bond, "bond must not be null");
         TermSheet ts = bond.termSheet();
         HolidayCalendar calendar = bond.calendar();
@@ -50,7 +63,7 @@ public final class ScheduleGenerator {
         List<AmortizationStep> amortSteps = ts.amortizationSchedule();
         boolean amortizing = !amortSteps.isEmpty();
 
-        List<CashFlow> cashFlows = new ArrayList<>(periods.size() + amortSteps.size());
+        List<ScheduledFlow> scheduledFlows = new ArrayList<>(periods.size() + amortSteps.size());
         BigDecimal outstanding = ts.faceValue();
         int amortIndex = 0;
         LocalDate prevPaymentDate = null;
@@ -74,7 +87,8 @@ public final class ScheduleGenerator {
                 BigDecimal interest = computeInterest(
                         ts, outstanding, dayCount, accrualStart, accrualEnd, refStart, refEnd);
 
-                cashFlows.add(new CashFlow(accrualStart, accrualEnd, paymentDate, interest, principal, outstanding));
+                CashFlow cf = new CashFlow(accrualStart, accrualEnd, paymentDate, interest, principal, outstanding);
+                scheduledFlows.add(new ScheduledFlow(cf, refStart, refEnd));
                 prevPaymentDate = paymentDate;
                 continue;
             }
@@ -90,7 +104,7 @@ public final class ScheduleGenerator {
                 LocalDate paymentDate = bdc.adjust(subEnd, calendar);
                 validateStrictlyIncreasingPayment(prevPaymentDate, paymentDate);
 
-                boolean isVeryFirst = cashFlows.isEmpty();
+                boolean isVeryFirst = scheduledFlows.isEmpty();
                 LocalDate accrualStart = resolveAccrualStart(isVeryFirst, subStart, prevPaymentDate, ts.accrualRule());
                 LocalDate accrualEnd = resolveAccrualEnd(subEnd, paymentDate, ts.accrualRule());
                 LocalDate refStart = resolveRefDate(period.refStart(), bdc, calendar, ts.accrualRule());
@@ -99,7 +113,8 @@ public final class ScheduleGenerator {
                 BigDecimal interest = computeInterest(
                         ts, outstanding, dayCount, accrualStart, accrualEnd, refStart, refEnd);
 
-                cashFlows.add(new CashFlow(accrualStart, accrualEnd, paymentDate, interest, principal, outstanding));
+                CashFlow cf = new CashFlow(accrualStart, accrualEnd, paymentDate, interest, principal, outstanding);
+                scheduledFlows.add(new ScheduledFlow(cf, refStart, refEnd));
                 outstanding = outstanding.subtract(principal);
                 prevPaymentDate = paymentDate;
                 subStart = subEnd;
@@ -111,7 +126,7 @@ public final class ScheduleGenerator {
                 LocalDate paymentDate = bdc.adjust(period.end(), calendar);
                 validateStrictlyIncreasingPayment(prevPaymentDate, paymentDate);
 
-                boolean isVeryFirst = cashFlows.isEmpty();
+                boolean isVeryFirst = scheduledFlows.isEmpty();
                 LocalDate accrualStart = resolveAccrualStart(isVeryFirst, subStart, prevPaymentDate, ts.accrualRule());
                 LocalDate accrualEnd = resolveAccrualEnd(period.end(), paymentDate, ts.accrualRule());
                 LocalDate refStart = resolveRefDate(period.refStart(), bdc, calendar, ts.accrualRule());
@@ -122,12 +137,14 @@ public final class ScheduleGenerator {
 
                 BigDecimal zeroPrincipal =
                         BigDecimal.ZERO.setScale(NumericConstants.INTERNAL_SCALE, NumericConstants.ROUNDING_MODE);
-                cashFlows.add(new CashFlow(accrualStart, accrualEnd, paymentDate, interest, zeroPrincipal, outstanding));
+                CashFlow cf = new CashFlow(
+                        accrualStart, accrualEnd, paymentDate, interest, zeroPrincipal, outstanding);
+                scheduledFlows.add(new ScheduledFlow(cf, refStart, refEnd));
                 prevPaymentDate = paymentDate;
             }
         }
 
-        return List.copyOf(cashFlows);
+        return List.copyOf(scheduledFlows);
     }
 
     private static BigDecimal computeInterest(
