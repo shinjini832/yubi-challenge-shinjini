@@ -16,3 +16,11 @@ This file records genuine mistakes, wrong assumptions, or bugs produced by AI as
   1. In `tools/generate_golden.py`, `weekend_cal = ql.WeekendsOnly()` and `india_cal = ql.WeekendsOnly()` shared QuantLib's global `WeekendsOnly` holiday store, so adding Indian holidays to `india_cal` mutated `weekend_cal` as well (`BusinessDayConventionTest` caught `2025-08-15` unexpectedly treated as a holiday under `WEEKEND_ONLY`).
   2. In `FrequencyAndCompoundingTest`, using `h = 1e-6` for a second-order central difference in IEEE-754 `double` introduced catastrophic cancellation error (`~1.5e-4`) against the exact analytic 2nd derivative.
 - **Fix:** Evaluated `WEEKEND_ONLY` vectors in `tools/generate_golden.py` before adding holidays for `IN_SAMPLE`, and used `h = 1e-4` for the second-order finite-difference check in `FrequencyAndCompoundingTest`.
+
+## 2026-12-05 — Multiplicative vs. Additive Z-Spread Under Periodic Compounding & Spline Bootstrap Coupling
+- **Phase:** Phase 5 (Market data, curves, and Z-spread)
+- **What was wrong:**
+  1. In `CurvePricingService`, Z-spread was initially applied multiplicatively as `DF_curve(t) * (1 + z/f)^(-f*t)` for periodic spreads. For continuous spreads this equals `exp(-(r + z)t)`, but for periodic spreads it omits the `r * z` cross term relative to adding `z` directly to the curve's periodic-equivalent zero rate `(1 + (r(t) + z)/f)^(-f*t)`.
+  2. In `CurveBootstrapper`, sequential single-pass bootstrapping with `MONOTONE_CUBIC_ZERO` did not re-solve earlier pillars after adding later pillars changed the Fritsch-Carlson Hermite tangents, leaving a `~7e-4` repricing error on intermediate par bonds.
+- **How it was detected:** `CurvePricingServiceTest.matchesQuantLibGoldenCurvePricingAndZSpread` flagged a `2.48e-4` mismatch on `zSemi` vs QuantLib `1.38` (`ZeroSpreadedTermStructure`), and `bootstrapsCurveFromParInstrumentsAndRepricesToPar` caught `99.99930277` vs `100.0`.
+- **Fix:** Updated `CurvePricingService` to add `z` to the spread-compounded zero rate via `YieldSolver.solveBracketed(...)`, and added fixed-point refinement in `CurveBootstrapper` for `MONOTONE_CUBIC_ZERO`.

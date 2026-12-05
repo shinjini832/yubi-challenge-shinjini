@@ -582,12 +582,80 @@ def build_pricing_vectors(cal_id: str, calendar: ql.Calendar) -> list[dict]:
     return vectors
 
 
+def build_curve_vectors() -> dict:
+    cal = ql.WeekendsOnly()
+    dc = ql.Actual365Fixed()
+    val_date = ql.Date(10, 4, 2025)
+    ql.Settings.instance().evaluationDate = val_date
+
+    sched = ql.Schedule(
+        ql.Date(15, 1, 2025),
+        ql.Date(15, 1, 2030),
+        ql.Period(ql.Semiannual),
+        cal,
+        ql.Unadjusted,
+        ql.Unadjusted,
+        ql.DateGeneration.Backward,
+        False,
+    )
+    bond = ql.FixedRateBond(0, 100.0, sched, [0.07], dc, ql.ModifiedFollowing, 100.0, ql.Date(15, 1, 2025), cal)
+
+    pillar_dates = [
+        ql.Date(10, 10, 2025),
+        ql.Date(10, 4, 2026),
+        ql.Date(10, 4, 2028),
+        ql.Date(10, 4, 2030),
+    ]
+    zero_rates = [0.050, 0.053, 0.059, 0.064]
+    dates_with_t0 = [val_date] + pillar_dates
+    rates_with_t0 = [zero_rates[0]] + zero_rates
+
+    curve_linear = ql.ZeroCurve(dates_with_t0, rates_with_t0, dc, cal, ql.Linear(), ql.Continuous, ql.Annual)
+    dfs_with_t0 = [1.0] + [curve_linear.discount(d) for d in pillar_dates]
+    curve_loglinear = ql.DiscountCurve(dates_with_t0, dfs_with_t0, dc, cal)
+
+    vectors = []
+    for interp_name, curve_obj, quote_type in [
+        ("LINEAR_ZERO_RATE", curve_linear, "ZERO_RATE"),
+        ("LOG_LINEAR_DF", curve_loglinear, "DISCOUNT_FACTOR"),
+    ]:
+        yts = ql.YieldTermStructureHandle(curve_obj).currentLink()
+        clean = ql.BondFunctions.cleanPrice(bond, yts, val_date)
+        dirty = ql.BondFunctions.dirtyPrice(bond, yts, val_date)
+        accrued = bond.accruedAmount(val_date)
+        market_clean = round(clean - 3.25, 6)
+        z_cont = ql.BondFunctions.zSpread(bond, market_clean, yts, dc, ql.Continuous, ql.Annual, val_date)
+        z_semi = ql.BondFunctions.zSpread(bond, market_clean, yts, dc, ql.Compounded, ql.Semiannual, val_date)
+
+        vectors.append({
+            "interpolation": interp_name,
+            "quoteType": quote_type,
+            "valuationDate": to_iso(val_date),
+            "settlementDate": to_iso(val_date),
+            "pillarDates": [to_iso(d) for d in pillar_dates],
+            "zeroRates": zero_rates,
+            "discountFactors": dfs_with_t0[1:],
+            "cleanPrice": round(clean, 12),
+            "dirtyPrice": round(dirty, 12),
+            "accruedInterest": round(accrued, 12),
+            "marketCleanPrice": market_clean,
+            "zSpreadContinuous": round(z_cont, 12),
+            "zSpreadSemiAnnual": round(z_semi, 12),
+        })
+
+    return {
+        "quantlibVersion": ql.__version__,
+        "vectors": vectors,
+    }
+
+
 def main() -> None:
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
     dc_out = GOLDEN_DIR / "daycount_vectors.json"
     bdc_out = GOLDEN_DIR / "business_day_vectors.json"
     sched_out = GOLDEN_DIR / "schedule_vectors.json"
     price_out = GOLDEN_DIR / "pricing_vectors.json"
+    curve_out = GOLDEN_DIR / "curve_vectors.json"
 
     dc_data = build_daycount_vectors()
 
@@ -595,6 +663,7 @@ def main() -> None:
     weekend_cal = ql.WeekendsOnly()
     schedule_vectors = build_schedule_vectors("WEEKEND_ONLY", weekend_cal)
     pricing_vectors = build_pricing_vectors("WEEKEND_ONLY", weekend_cal)
+    curve_data = build_curve_vectors()
 
     bdc_data = build_business_day_vectors()
 
@@ -619,12 +688,14 @@ def main() -> None:
     bdc_out.write_text(json.dumps(bdc_data, indent=2) + "\n", encoding="utf-8")
     sched_out.write_text(json.dumps(sched_data, indent=2) + "\n", encoding="utf-8")
     price_out.write_text(json.dumps(price_data, indent=2) + "\n", encoding="utf-8")
+    curve_out.write_text(json.dumps(curve_data, indent=2) + "\n", encoding="utf-8")
 
     print(
         f"Generated {len(dc_data['vectors'])} day-count vectors, "
         f"{len(bdc_data['vectors'])} business-day vectors, "
-        f"{len(sched_data['vectors'])} schedule vectors, and "
-        f"{len(price_data['vectors'])} pricing vectors using QuantLib {ql.__version__}"
+        f"{len(sched_data['vectors'])} schedule vectors, "
+        f"{len(price_data['vectors'])} pricing vectors, and "
+        f"{len(curve_data['vectors'])} curve vectors using QuantLib {ql.__version__}"
     )
 
 

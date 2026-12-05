@@ -1,0 +1,65 @@
+{
+  "quantlibVersion": "1.38",
+  "vectors": [
+    {
+      "interpolation": "LINEAR_ZERO_RATE",
+      "quoteType": "ZERO_RATE",
+      "valuationDate": "2025-04-10",
+      "settlementDate": "2025-04-10",
+      "pillarDates": [
+        "2025-10-10",
+        "2026-04-10",
+        "2028-04-10",
+        "2030-04-10"
+      ],
+      "zeroRates": [
+        0.05,
+        0.053,
+        0.059,
+        0.064
+      ],
+      "discountFactors": [
+        0.9752431122672528,
+        0.9483800124822982,
+        0.8376443735296927,
+        0.7260217234730925
+      ],
+      "cleanPrice": 102.529017746292,
+      "dirtyPrice": 104.159154732593,
+      "accruedInterest": 1.630136986301,
+      "marketCleanPrice": 99.279018,
+      "zSpreadContinuous": 0.00778696516,
+      "zSpreadSemiAnnual": 0.00805068004
+    },
+    {
+      "interpolation": "LOG_LINEAR_DF",
+      "quoteType": "DISCOUNT_FACTOR",
+      "valuationDate": "2025-04-10",
+      "settlementDate": "2025-04-10",
+      "pillarDates": [
+        "2025-10-10",
+        "2026-04-10",
+        "2028-04-10",
+        "2030-04-10"
+      ],
+      "zeroRates": [
+        0.05,
+        0.053,
+        0.059,
+        0.064
+      ],
+      "discountFactors": [
+        0.9752431122672528,
+        0.9483800124822982,
+        0.8376443735296927,
+        0.7260217234730925
+      ],
+      "cleanPrice": 102.407232552306,
+      "dirtyPrice": 104.037369538607,
+      "accruedInterest": 1.630136986301,
+      "marketCleanPrice": 99.157233,
+      "zSpreadContinuous": 0.007796115611,
+      "zSpreadSemiAnnual": 0.008061321756
+    }
+  ]
+}
