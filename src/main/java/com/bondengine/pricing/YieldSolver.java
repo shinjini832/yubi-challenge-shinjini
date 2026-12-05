@@ -79,41 +79,71 @@ public final class YieldSolver {
             case CONTINUOUS -> -1e9;
         };
 
+        return solveBracketed(
+                y -> evalPrice(cashFlows, times, compounding, yieldFrequency, y),
+                y -> evalDerivative(cashFlows, times, compounding, yieldFrequency, y),
+                domainMin,
+                compounding.type() == com.bondengine.convention.CompoundingType.CONTINUOUS,
+                dirtyTarget,
+                initialGuess);
+    }
+
+    /**
+     * General bracketed hybrid Newton-Raphson + bisection solver for any strictly decreasing
+     * pricing function {@code priceFn(y)} with analytic derivative {@code derivFn(y)}.
+     *
+     * @param priceFn         monotonically decreasing price function
+     * @param derivFn         first derivative {@code dP/dy <= 0}
+     * @param domainMin       strict lower asymptote for {@code y}
+     * @param unboundedBelow  true if {@code priceFn} has no finite lower asymptote (exponential/continuous)
+     * @param dirtyTarget     strictly positive target dirty price
+     * @param initialGuess    initial iterate
+     * @return solved root within {@link #YIELD_TOLERANCE}
+     */
+    public static double solveBracketed(
+            java.util.function.DoubleUnaryOperator priceFn,
+            java.util.function.DoubleUnaryOperator derivFn,
+            double domainMin,
+            boolean unboundedBelow,
+            double dirtyTarget,
+            double initialGuess) {
+        if (!Double.isFinite(dirtyTarget) || dirtyTarget <= 0.0) {
+            throw new YieldNotFoundException("Target dirty price must be finite and > 0, got: " + dirtyTarget);
+        }
+
         double low = Math.max(domainMin + 1e-7, Math.min(0.0, initialGuess - 0.1));
         if (low <= domainMin) {
             low = 0.5 * (domainMin + 0.0);
         }
         double high = Math.max(0.5, initialGuess + 0.5);
 
-        double fLow = evalPrice(cashFlows, times, compounding, yieldFrequency, low) - dirtyTarget;
+        double fLow = safeEval(priceFn, low) - dirtyTarget;
         for (int step = 0; step < MAX_BRACKET_EXPANSIONS && fLow < 0.0; step++) {
-            low = switch (compounding.type()) {
-                case PERIODIC, SIMPLE -> domainMin + 0.25 * (low - domainMin);
-                case CONTINUOUS -> low < -1.0 ? low * 2.0 : low - 1.0;
-            };
+            low = unboundedBelow
+                    ? (low < -1.0 ? low * 2.0 : low - 1.0)
+                    : (domainMin + 0.25 * (low - domainMin));
             if (low <= domainMin) {
                 break;
             }
-            fLow = evalPrice(cashFlows, times, compounding, yieldFrequency, low) - dirtyTarget;
+            fLow = safeEval(priceFn, low) - dirtyTarget;
             if (!Double.isFinite(fLow)) {
-                // Overflow to +Inf still exceeds dirtyTarget; nudge slightly away from asymptote
                 fLow = Double.POSITIVE_INFINITY;
                 break;
             }
         }
         if (fLow < 0.0) {
             throw new YieldNotFoundException(
-                    "Unable to bracket yield from below for target dirty price: " + dirtyTarget);
+                    "Unable to bracket root from below for target dirty price: " + dirtyTarget);
         }
 
-        double fHigh = evalPrice(cashFlows, times, compounding, yieldFrequency, high) - dirtyTarget;
+        double fHigh = safeEval(priceFn, high) - dirtyTarget;
         for (int step = 0; step < MAX_BRACKET_EXPANSIONS && fHigh > 0.0; step++) {
             high = high > 0.0 ? high * 2.0 + 0.5 : 1.0;
-            fHigh = evalPrice(cashFlows, times, compounding, yieldFrequency, high) - dirtyTarget;
+            fHigh = safeEval(priceFn, high) - dirtyTarget;
         }
         if (fHigh > 0.0 || Double.isNaN(fHigh)) {
             throw new YieldNotFoundException(
-                    "Unable to bracket yield from above for target dirty price: " + dirtyTarget);
+                    "Unable to bracket root from above for target dirty price: " + dirtyTarget);
         }
 
         if (fLow == 0.0) {
@@ -130,9 +160,9 @@ public final class YieldSolver {
         int slowShrinkCount = 0;
 
         for (int iter = 0; iter < MAX_ITERATIONS; iter++) {
-            double[] pvAndDeriv = evalPriceAndDerivative(cashFlows, times, compounding, yieldFrequency, y);
-            double f = pvAndDeriv[0] - dirtyTarget;
-            double df = pvAndDeriv[1];
+            double p = safeEval(priceFn, y);
+            double f = p - dirtyTarget;
+            double df = derivFn.applyAsDouble(y);
 
             if (!Double.isFinite(f)) {
                 y = 0.5 * (low + high);
@@ -186,8 +216,16 @@ public final class YieldSolver {
             return 0.5 * (low + high);
         }
         throw new YieldNotFoundException(
-                "Yield solver failed to converge within " + MAX_ITERATIONS
+                "Solver failed to converge within " + MAX_ITERATIONS
                         + " iterations; remaining bracket=[" + low + ", " + high + "]");
+    }
+
+    private static double safeEval(java.util.function.DoubleUnaryOperator fn, double x) {
+        try {
+            return fn.applyAsDouble(x);
+        } catch (RuntimeException ex) {
+            return Double.NaN;
+        }
     }
 
     private static double evalPrice(
@@ -203,20 +241,16 @@ public final class YieldSolver {
         return sum;
     }
 
-    private static double[] evalPriceAndDerivative(
+    private static double evalDerivative(
             double[] cashFlows,
             double[] times,
             CompoundingConvention compounding,
             int yieldFrequency,
             double y) {
-        double pv = 0.0;
         double dp = 0.0;
         for (int i = 0; i < cashFlows.length; i++) {
-            double cf = cashFlows[i];
-            double t = times[i];
-            pv += cf * compounding.discountFactor(y, t, yieldFrequency);
-            dp += cf * compounding.discountFactorDerivative(y, t, yieldFrequency);
+            dp += cashFlows[i] * compounding.discountFactorDerivative(y, times[i], yieldFrequency);
         }
-        return new double[] {pv, dp};
+        return dp;
     }
 }

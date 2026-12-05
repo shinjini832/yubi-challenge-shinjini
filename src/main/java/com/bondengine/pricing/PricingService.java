@@ -8,18 +8,13 @@ import com.bondengine.common.YieldNotFoundException;
 import com.bondengine.convention.BusinessDayConvention;
 import com.bondengine.convention.CompoundingConvention;
 import com.bondengine.convention.CompoundingType;
-import com.bondengine.convention.DayCountConvention;
-import com.bondengine.convention.DayCountRegistry;
 import com.bondengine.convention.Frequency;
 import com.bondengine.domain.Bond;
-import com.bondengine.domain.CashFlow;
 import com.bondengine.domain.TermSheet;
 import com.bondengine.domain.Yield;
 import com.bondengine.schedule.ScheduleService;
-import com.bondengine.schedule.ScheduledFlow;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -99,9 +94,8 @@ public class PricingService {
     public PricingResult price(Bond bond, LocalDate settlementDate, Yield yield) {
         Objects.requireNonNull(bond, "bond must not be null");
         Objects.requireNonNull(yield, "yield must not be null");
-        validateSettlementDate(bond.termSheet(), settlementDate);
 
-        PreparedFlows prepared = prepareFlows(bond, settlementDate);
+        BondFlowSupport.ProjectedFlows projected = BondFlowSupport.project(bond, settlementDate, scheduleService);
         CompoundingConvention compounding = CompoundingConvention.forType(yield.compounding());
         int yieldFreq = yield.compoundingFrequency().periodsPerYear() > 0
                 ? yield.compoundingFrequency().periodsPerYear()
@@ -113,9 +107,9 @@ public class PricingService {
         double dPdy = 0.0;
         double d2Pdy2 = 0.0;
 
-        for (int i = 0; i < prepared.amounts().length; i++) {
-            double cf = prepared.amounts()[i];
-            double t = prepared.times()[i];
+        for (int i = 0; i < projected.amounts().length; i++) {
+            double cf = projected.amounts()[i];
+            double t = projected.times()[i];
             double df = compounding.discountFactor(y, t, yieldFreq);
             double dDf = compounding.discountFactorDerivative(y, t, yieldFreq);
             double d2Df = compounding.discountFactorSecondDerivative(y, t, yieldFreq);
@@ -128,7 +122,7 @@ public class PricingService {
         }
 
         BigDecimal dirtyPrice = NumericConstants.toOutputDecimal(pvSum);
-        BigDecimal accrued = NumericConstants.roundOutput(prepared.accruedInterest());
+        BigDecimal accrued = NumericConstants.roundOutput(projected.accruedInterest());
         BigDecimal cleanPrice = dirtyPrice.subtract(accrued);
 
         double macDurVal = pvSum > 0.0 ? weightedT / pvSum : 0.0;
@@ -190,7 +184,6 @@ public class PricingService {
         Objects.requireNonNull(bond, "bond must not be null");
         Objects.requireNonNull(compounding, "compounding must not be null");
         Objects.requireNonNull(yieldFrequency, "yieldFrequency must not be null");
-        validateSettlementDate(bond.termSheet(), settlementDate);
         if (cleanPrice == null) {
             throw new YieldNotFoundException("cleanPrice must not be null");
         }
@@ -200,14 +193,14 @@ public class PricingService {
                     "Periodic yield frequency must be >= 1 period/year, got: " + yieldFrequency);
         }
 
-        PreparedFlows prepared = prepareFlows(bond, settlementDate);
-        double dirtyTarget = cleanPrice.doubleValue() + prepared.accruedInterest().doubleValue();
+        BondFlowSupport.ProjectedFlows projected = BondFlowSupport.project(bond, settlementDate, scheduleService);
+        double dirtyTarget = cleanPrice.doubleValue() + projected.accruedInterest().doubleValue();
         int freq = yieldFrequency.periodsPerYear() > 0 ? yieldFrequency.periodsPerYear() : 1;
         double initialGuess = bond.termSheet().couponRate().doubleValue();
 
         double solved = YieldSolver.solve(
-                prepared.amounts(),
-                prepared.times(),
+                projected.amounts(),
+                projected.times(),
                 CompoundingConvention.forType(compounding),
                 freq,
                 dirtyTarget,
@@ -243,117 +236,7 @@ public class PricingService {
         return price(bond, settlementDate, yield).toRiskMeasures();
     }
 
-    private PreparedFlows prepareFlows(Bond bond, LocalDate settlementDate) {
-        TermSheet ts = bond.termSheet();
-        DayCountConvention dayCount = DayCountRegistry.get(ts.dayCount());
-        List<ScheduledFlow> allFlows = scheduleService.generateDetailed(bond);
-
-        // First cash flow whose payment date is strictly after settlementDate
-        int firstFutureIdx = -1;
-        for (int i = 0; i < allFlows.size(); i++) {
-            if (allFlows.get(i).cashFlow().paymentDate().isAfter(settlementDate)) {
-                firstFutureIdx = i;
-                break;
-            }
-        }
-        if (firstFutureIdx < 0) {
-            throw new InvalidTermSheetException(
-                    ErrorCode.INVALID_DATE_RANGE,
-                    "No future cash flows remain after settlementDate " + settlementDate);
-        }
-
-        int count = allFlows.size() - firstFutureIdx;
-        double[] amounts = new double[count];
-        double[] times = new double[count];
-
-        BigDecimal accrued = BigDecimal.ZERO;
-        LocalDate prevDate = settlementDate;
-        double cumulativeTime = 0.0;
-
-        for (int j = 0; j < count; j++) {
-            ScheduledFlow sf = allFlows.get(firstFutureIdx + j);
-            CashFlow cf = sf.cashFlow();
-
-            boolean exCoupon = false;
-            if (ts.exCouponDays() > 0 && cf.interest().signum() > 0) {
-                LocalDate exCouponDate = BusinessDayConvention.shiftBusinessDays(
-                        cf.paymentDate(), -ts.exCouponDays(), bond.calendar());
-                if (!settlementDate.isBefore(exCouponDate) && !settlementDate.isBefore(cf.accrualStart())) {
-                    exCoupon = true;
-                }
-            }
-
-            if (j == 0) {
-                accrued = computeAccrued(ts, dayCount, sf, settlementDate, exCoupon);
-            }
-
-            BigDecimal effectiveInterest = exCoupon ? BigDecimal.ZERO : cf.interest();
-            amounts[j] = effectiveInterest.add(cf.principal()).doubleValue();
-
-            double dt = dayCount.yearFraction(prevDate, cf.paymentDate(), sf.refStart(), sf.refEnd());
-            cumulativeTime += dt;
-            times[j] = cumulativeTime;
-            prevDate = cf.paymentDate();
-        }
-
-        return new PreparedFlows(amounts, times, accrued);
-    }
-
-    private static BigDecimal computeAccrued(
-            TermSheet ts,
-            DayCountConvention dayCount,
-            ScheduledFlow currentPeriod,
-            LocalDate settlementDate,
-            boolean exCoupon) {
-        CashFlow cf = currentPeriod.cashFlow();
-        if (ts.frequency() == Frequency.ZERO || ts.couponRate().signum() == 0) {
-            return BigDecimal.ZERO;
-        }
-        if (!settlementDate.isAfter(cf.accrualStart())) {
-            return BigDecimal.ZERO;
-        }
-        LocalDate effectiveSettle = settlementDate.isBefore(cf.accrualEnd())
-                ? settlementDate
-                : cf.accrualEnd();
-
-        if (exCoupon) {
-            double remainingYf = dayCount.yearFraction(
-                    effectiveSettle, cf.accrualEnd(), currentPeriod.refStart(), currentPeriod.refEnd());
-            return cf.outstandingNotional()
-                    .multiply(ts.couponRate())
-                    .multiply(BigDecimal.valueOf(remainingYf))
-                    .negate();
-        }
-
-        double accruedYf = dayCount.yearFraction(
-                cf.accrualStart(), effectiveSettle, currentPeriod.refStart(), currentPeriod.refEnd());
-        return cf.outstandingNotional()
-                .multiply(ts.couponRate())
-                .multiply(BigDecimal.valueOf(accruedYf));
-    }
-
     private static Frequency effectiveYieldFrequency(TermSheet termSheet) {
         return termSheet.frequency() == Frequency.ZERO ? Frequency.ANNUAL : termSheet.frequency();
-    }
-
-    private static void validateSettlementDate(TermSheet ts, LocalDate settlementDate) {
-        if (settlementDate == null) {
-            throw new InvalidTermSheetException(
-                    ErrorCode.MISSING_REQUIRED_FIELD, "settlementDate must not be null");
-        }
-        LocalDate earliest = ts.issueDate().isBefore(ts.datedDate()) ? ts.issueDate() : ts.datedDate();
-        if (settlementDate.isBefore(earliest)) {
-            throw new InvalidTermSheetException(
-                    ErrorCode.INVALID_DATE_RANGE,
-                    "settlementDate (" + settlementDate + ") precedes earliest bond date (" + earliest + ")");
-        }
-        if (!settlementDate.isBefore(ts.maturityDate())) {
-            throw new InvalidTermSheetException(
-                    ErrorCode.INVALID_DATE_RANGE,
-                    "settlementDate (" + settlementDate + ") must be strictly before maturityDate (" + ts.maturityDate() + ")");
-        }
-    }
-
-    private record PreparedFlows(double[] amounts, double[] times, BigDecimal accruedInterest) {
     }
 }
