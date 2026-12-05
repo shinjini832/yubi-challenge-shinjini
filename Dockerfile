@@ -1,20 +1,19 @@
 # Multi-stage build for High-Precision Bond Pricing Engine (Java 21, Spring Boot 3.5.16)
 # All base images pinned by exact multi-architecture OCI index digest (no floating tags).
 
-# Stage 1: Builder — eclipse-temurin:21.0.6_7-jdk-noble
-FROM eclipse-temurin@sha256:b7f230c341620610f0a0aa21f629870e167956cd89ab5dcd192fbeb237a2b5f7 AS build
+# Stage 1: Builder — maven:3.9.9-eclipse-temurin-21-noble
+FROM maven@sha256:2fa8b35172589aafa259fe953f4829859169bb0516f28f2b5a027c7c52017bee AS build
 
 WORKDIR /workspace
 
-# Cache Maven Wrapper and offline dependencies before copying sources
+# Cache dependencies before copying sources (exclude test-only JMH/jqwik from container build)
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN tr -d '\r' < mvnw > mvnw.tmp && mv mvnw.tmp mvnw && chmod +x mvnw \
-    && ./mvnw dependency:go-offline -B -q
+RUN mvn -B -q -Dmaven.artifact.threads=16 dependency:go-offline -DexcludeGroupIds=org.openjdk.jmh,net.jqwik
 
 # Build Spring Boot executable JAR (tests run via `make test` to keep cold image builds under 3 minutes)
 COPY src/ src/
-RUN ./mvnw package -Dmaven.test.skip=true -Dmaven.javadoc.skip=true -B -q
+RUN mvn -B -q -Dmaven.artifact.threads=16 package -Dmaven.test.skip=true -Dmaven.javadoc.skip=true
 
 # Stage 2: Minimal JRE 21 runtime — eclipse-temurin:21.0.6_7-jre-noble
 FROM eclipse-temurin@sha256:c42ef675fc9ff8a662a03eec2e6719133c736681068d474f96bc1a6139f99904 AS runtime
