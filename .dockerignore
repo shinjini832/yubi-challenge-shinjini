@@ -1,0 +1,13 @@
+.git/
+target/
+out/
+.venv/
+.idea/
+.vscode/
+.settings/
+*.jfr
+jmh-result*.json
+jmh-result*.csv
+.jqwik-database
+*.class
+*.log
