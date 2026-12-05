@@ -1,0 +1,14 @@
+{
+  "issueId": "IN-GSEC-2035-AUCTION",
+  "targetQuantity": "4500.00",
+  "bids": [
+    { "price": "98.50", "quantity": "6800.00" },
+    { "price": "99.00", "quantity": "6150.00" },
+    { "price": "99.50", "quantity": "5580.00" },
+    { "price": "100.00", "quantity": "5050.00" },
+    { "price": "100.50", "quantity": "4580.00" },
+    { "price": "101.00", "quantity": "4140.00" },
+    { "price": "101.50", "quantity": "3760.00" },
+    { "price": "102.00", "quantity": "3410.00" }
+  ]
+}

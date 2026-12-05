@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>High-Precision Bond Pricing Engine</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+    h1 { margin-bottom: 0.25rem; }
+    .subtitle { color: #4b5563; margin-bottom: 1.5rem; }
+    form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; background: #f9fafb; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 6px; }
+    label { display: flex; flex-direction: column; font-size: 0.85rem; font-weight: 600; gap: 0.25rem; }
+    input, select { padding: 0.4rem; border: 1px solid #d1d5db; border-radius: 4px; font-size: 0.9rem; }
+    button { grid-column: span 3; padding: 0.6rem 1rem; background: #1d4ed8; color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1e40af; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 1.25rem; }
+    .card { border: 1px solid #e5e7eb; padding: 0.75rem; border-radius: 6px; background: #fff; }
+    .card .k { font-size: 0.75rem; color: #6b7280; }
+    .card .v { font-size: 1.05rem; font-weight: 700; margin-top: 0.2rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.85rem; }
+    th, td { border: 1px solid #e5e7eb; padding: 0.45rem 0.6rem; text-align: right; }
+    th { background: #f3f4f6; text-align: center; }
+    .error { margin-top: 1rem; padding: 0.75rem; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>High-Precision Bond Pricing Engine</h1>
+  <div class="subtitle">Deterministic Pricing &amp; Schedule Explorer &middot; <a href="/swagger-ui.html">OpenAPI / Swagger UI</a></div>
+
+  <form id="priceForm">
+    <label>Instrument ID <input id="instrumentId" value="SAMPLE-GSEC-2030"></label>
+    <label>Face Value <input id="faceValue" value="1000.00"></label>
+    <label>Currency <input id="currency" value="INR"></label>
+    <label>Coupon Rate (decimal) <input id="couponRate" value="0.0725"></label>
+    <label>Yield Rate (decimal) <input id="yieldRate" value="0.0690"></label>
+    <label>Settlement Date <input id="settlementDate" type="date" value="2025-04-10"></label>
+    <label>Issue Date <input id="issueDate" type="date" value="2025-01-15"></label>
+    <label>Maturity Date <input id="maturityDate" type="date" value="2030-01-15"></label>
+    <label>Frequency
+      <select id="frequency">
+        <option value="SEMI_ANNUAL" selected>SEMI_ANNUAL</option>
+        <option value="ANNUAL">ANNUAL</option>
+        <option value="QUARTERLY">QUARTERLY</option>
+        <option value="MONTHLY">MONTHLY</option>
+        <option value="ZERO">ZERO</option>
+      </select>
+    </label>
+    <label>Day Count
+      <select id="dayCount">
+        <option value="ACT_ACT_ICMA" selected>ACT_ACT_ICMA</option>
+        <option value="THIRTY_360_US">THIRTY_360_US</option>
+        <option value="THIRTY_E_360">THIRTY_E_360</option>
+        <option value="ACT_360">ACT_360</option>
+        <option value="ACT_365_FIXED">ACT_365_FIXED</option>
+        <option value="ACT_ACT_ISDA">ACT_ACT_ISDA</option>
+      </select>
+    </label>
+    <label>Business Day Rule
+      <select id="bdc">
+        <option value="MODIFIED_FOLLOWING" selected>MODIFIED_FOLLOWING</option>
+        <option value="FOLLOWING">FOLLOWING</option>
+        <option value="PRECEDING">PRECEDING</option>
+        <option value="UNADJUSTED">UNADJUSTED</option>
+      </select>
+    </label>
+    <label>Calendar
+      <select id="calendarId">
+        <option value="IN_SAMPLE" selected>IN_SAMPLE</option>
+        <option value="WEEKEND_ONLY">WEEKEND_ONLY</option>
+      </select>
+    </label>
+    <button type="submit">Price Bond &amp; Generate Schedule</button>
+  </form>
+
+  <div id="errorBox" class="error" hidden></div>
+  <div id="metrics" class="metrics" hidden></div>
+  <table id="scheduleTable" hidden>
+    <thead>
+      <tr>
+        <th>Accrual Start</th>
+        <th>Accrual End</th>
+        <th>Payment Date</th>
+        <th>Interest</th>
+        <th>Principal</th>
+        <th>Total Cash Flow</th>
+        <th>Outstanding Notional</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    document.getElementById('priceForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('errorBox');
+      const metricsDiv = document.getElementById('metrics');
+      const table = document.getElementById('scheduleTable');
+      errorBox.hidden = true;
+
+      const payload = {
+        termSheet: {
+          instrumentId: document.getElementById('instrumentId').value,
+          faceValue: document.getElementById('faceValue').value,
+          currency: document.getElementById('currency').value,
+          couponRate: document.getElementById('couponRate').value,
+          issueDate: document.getElementById('issueDate').value,
+          maturityDate: document.getElementById('maturityDate').value,
+          frequency: document.getElementById('frequency').value,
+          dayCount: document.getElementById('dayCount').value,
+          businessDayConvention: document.getElementById('bdc').value,
+          calendarId: document.getElementById('calendarId').value
+        },
+        settlementDate: document.getElementById('settlementDate').value,
+        yield: { rate: document.getElementById('yieldRate').value },
+        includeSchedule: true
+      };
+
+      const res = await fetch('/api/v1/price', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errorBox.textContent = (data.errorCode || 'ERROR') + ': ' + (data.detail || JSON.stringify(data));
+        errorBox.hidden = false;
+        metricsDiv.hidden = true;
+        table.hidden = true;
+        return;
+      }
+
+      const cards = [
+        ['Clean Price', data.cleanPrice],
+        ['Dirty Price', data.dirtyPrice],
+        ['Accrued Interest', data.accruedInterest],
+        ['Yield', data.yield],
+        ['Macaulay Duration', data.macaulayDuration],
+        ['Modified Duration', data.modifiedDuration],
+        ['Convexity', data.convexity],
+        ['DV01 / Elasticity', data.dv01 + ' / ' + data.priceYieldElasticity]
+      ];
+      metricsDiv.innerHTML = cards.map(([k, v]) =>
+        `<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`
+      ).join('');
+      metricsDiv.hidden = false;
+
+      const tbody = table.querySelector('tbody');
+      tbody.innerHTML = (data.schedule || []).map(row =>
+        `<tr>
+          <td>${row.accrualStart}</td>
+          <td>${row.accrualEnd}</td>
+          <td>${row.paymentDate}</td>
+          <td>${row.interest}</td>
+          <td>${row.principal}</td>
+          <td>${row.totalAmount}</td>
+          <td>${row.outstandingNotional}</td>
+        </tr>`
+      ).join('');
+      table.hidden = false;
+    });
+  </script>
+</body>
+</html>

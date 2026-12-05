@@ -1,0 +1,47 @@
+[
+  {
+    "curveId": "INR-GSEC-ZERO-CURVE",
+    "marketData": {
+      "valuationDate": "2025-04-10",
+      "quoteDate": "2025-04-10",
+      "maxStaleDays": 0,
+      "dayCount": "ACT_365_FIXED",
+      "quoteType": "ZERO_RATE",
+      "compounding": "CONTINUOUS",
+      "compoundingFrequency": "ANNUAL",
+      "interpolation": "LINEAR_ZERO_RATE",
+      "extrapolation": "FLAT",
+      "rejectNonMonotonicDf": true,
+      "pillars": [
+        { "tenorYears": "0.25", "value": "0.0635" },
+        { "tenorYears": "0.50", "value": "0.0650" },
+        { "tenorYears": "1.00", "value": "0.0665" },
+        { "tenorYears": "2.00", "value": "0.0680" },
+        { "tenorYears": "5.00", "value": "0.0705" },
+        { "tenorYears": "10.00", "value": "0.0720" }
+      ]
+    }
+  },
+  {
+    "curveId": "USD-TSY-DF-CURVE",
+    "marketData": {
+      "valuationDate": "2025-04-10",
+      "quoteDate": "2025-04-10",
+      "maxStaleDays": 0,
+      "dayCount": "ACT_365_FIXED",
+      "quoteType": "DISCOUNT_FACTOR",
+      "compounding": "CONTINUOUS",
+      "compoundingFrequency": "ANNUAL",
+      "interpolation": "LOG_LINEAR_DF",
+      "extrapolation": "FLAT",
+      "rejectNonMonotonicDf": true,
+      "pillars": [
+        { "tenorYears": "0.50", "value": "0.979218" },
+        { "tenorYears": "1.00", "value": "0.958870" },
+        { "tenorYears": "2.00", "value": "0.917594" },
+        { "tenorYears": "5.00", "value": "0.798516" },
+        { "tenorYears": "10.00", "value": "0.621885" }
+      ]
+    }
+  }
+]

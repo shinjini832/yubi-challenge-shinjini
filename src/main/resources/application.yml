@@ -2,6 +2,11 @@ spring:
   application:
     name: bond-pricing-engine
 
+server:
+  tomcat:
+    max-http-form-post-size: 5MB
+    max-swallow-size: 5MB
+
 management:
   endpoints:
     web:
@@ -14,3 +19,11 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+bondengine:
+  schedule:
+    cache-max-size: 10000
+    cache-enabled: true
+  api:
+    max-batch-size: 10000
+    max-request-bytes: 5242880

@@ -1,0 +1,377 @@
+[
+  {
+    "termSheet": {
+      "instrumentId": "IN-GSEC-2030-PAR",
+      "faceValue": "1000.00",
+      "currency": "INR",
+      "couponRate": "0.0725",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2030-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "THIRTY_360_US",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "IN_SAMPLE",
+      "accrualRule": "UNADJUSTED",
+      "yieldCompounding": "PERIODIC",
+      "settlementLagDays": 1,
+      "exCouponDays": 0
+    },
+    "settlementDate": "2025-04-10",
+    "yield": { "rate": "0.0725", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "IN-GSEC-2035-ICMA",
+      "faceValue": "1000.00",
+      "currency": "INR",
+      "couponRate": "0.0718",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2035-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "IN_SAMPLE"
+    },
+    "settlementDate": "2025-05-15",
+    "yield": { "rate": "0.0695", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "US-TSY-2028-SHORT-STUB",
+      "faceValue": "100.00",
+      "currency": "USD",
+      "couponRate": "0.0450",
+      "issueDate": "2025-03-01",
+      "maturityDate": "2028-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "businessDayConvention": "FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-06-02",
+    "yield": { "rate": "0.0425", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "US-CORP-2029-LONG-FIRST",
+      "faceValue": "1000.00",
+      "currency": "USD",
+      "couponRate": "0.0575",
+      "issueDate": "2024-11-01",
+      "maturityDate": "2029-07-15",
+      "firstCouponDate": "2025-07-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "THIRTY_360_US",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-02-10",
+    "yield": { "rate": "0.0550", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "EU-BOND-2028-SHORT-LAST",
+      "faceValue": "1000.00",
+      "currency": "EUR",
+      "couponRate": "0.0350",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2028-04-01",
+      "penultimateCouponDate": "2028-01-15",
+      "frequency": "ANNUAL",
+      "dayCount": "THIRTY_E_360",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-07-15",
+    "yield": { "rate": "0.0325", "compounding": "PERIODIC", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "EU-BOND-2028-LONG-LAST",
+      "faceValue": "1000.00",
+      "currency": "EUR",
+      "couponRate": "0.0380",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2028-10-15",
+      "penultimateCouponDate": "2028-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ISDA",
+      "businessDayConvention": "FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-04-15",
+    "yield": { "rate": "0.0410", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "ZERO-STRIP-2030",
+      "faceValue": "1000.00",
+      "currency": "INR",
+      "couponRate": "0.0000",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2030-01-15",
+      "frequency": "ZERO",
+      "dayCount": "ACT_365_FIXED",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "IN_SAMPLE"
+    },
+    "settlementDate": "2025-04-10",
+    "yield": { "rate": "0.0680", "compounding": "PERIODIC", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "ZERO-STRIP-2035-CONT",
+      "faceValue": "100.00",
+      "currency": "USD",
+      "couponRate": "0.0000",
+      "issueDate": "2025-02-01",
+      "maturityDate": "2035-02-01",
+      "frequency": "ZERO",
+      "dayCount": "ACT_ACT_ISDA",
+      "businessDayConvention": "UNADJUSTED",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-05-01",
+    "yield": { "rate": "0.0475", "compounding": "CONTINUOUS", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "AMORT-INFRA-2029",
+      "faceValue": "1000.00",
+      "currency": "INR",
+      "couponRate": "0.0825",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2029-01-15",
+      "frequency": "ANNUAL",
+      "dayCount": "ACT_365_FIXED",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "IN_SAMPLE",
+      "amortizationSchedule": [
+        { "paymentDate": "2026-01-15", "principalAmount": "200.00" },
+        { "paymentDate": "2027-01-15", "principalAmount": "200.00" },
+        { "paymentDate": "2028-01-15", "principalAmount": "300.00" },
+        { "paymentDate": "2029-01-15", "principalAmount": "300.00" }
+      ]
+    },
+    "settlementDate": "2025-04-10",
+    "yield": { "rate": "0.0790", "compounding": "PERIODIC", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "AMORT-MIDCOUPON-2028",
+      "faceValue": "1000.00",
+      "currency": "USD",
+      "couponRate": "0.0650",
+      "issueDate": "2025-01-01",
+      "maturityDate": "2028-01-01",
+      "frequency": "ANNUAL",
+      "dayCount": "THIRTY_360_US",
+      "businessDayConvention": "UNADJUSTED",
+      "calendarId": "WEEKEND_ONLY",
+      "amortizationSchedule": [
+        { "paymentDate": "2025-07-01", "principalAmount": "250.00" },
+        { "paymentDate": "2026-01-01", "principalAmount": "250.00" },
+        { "paymentDate": "2028-01-01", "principalAmount": "500.00" }
+      ]
+    },
+    "settlementDate": "2025-03-15",
+    "yield": { "rate": "0.0600", "compounding": "PERIODIC", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "LEAP-EOM-2028",
+      "faceValue": "100.00",
+      "currency": "USD",
+      "couponRate": "0.0500",
+      "issueDate": "2024-02-29",
+      "maturityDate": "2028-02-29",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "THIRTY_360_US",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-03-31",
+    "yield": { "rate": "0.0485", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "QUARTERLY-ACT360-2027",
+      "faceValue": "500.00",
+      "currency": "USD",
+      "couponRate": "0.0525",
+      "issueDate": "2025-01-31",
+      "maturityDate": "2027-01-31",
+      "frequency": "QUARTERLY",
+      "dayCount": "ACT_360",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-05-15",
+    "yield": { "rate": "0.0540", "compounding": "PERIODIC", "compoundingFrequency": "QUARTERLY" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "MONTHLY-MBS-STYLE-2027",
+      "faceValue": "1000.00",
+      "currency": "USD",
+      "couponRate": "0.0600",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2027-01-15",
+      "frequency": "MONTHLY",
+      "dayCount": "THIRTY_E_360",
+      "businessDayConvention": "FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-04-02",
+    "yield": { "rate": "0.0575", "compounding": "PERIODIC", "compoundingFrequency": "MONTHLY" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "UK-GILT-EXCOUPON-2029",
+      "faceValue": "100.00",
+      "currency": "GBP",
+      "couponRate": "0.0425",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2029-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY",
+      "settlementLagDays": 1,
+      "exCouponDays": 7
+    },
+    "settlementDate": "2025-07-10",
+    "yield": { "rate": "0.0440", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "IN-PSU-T2-SETTLE-2031",
+      "faceValue": "1000.00",
+      "currency": "INR",
+      "couponRate": "0.0765",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2031-01-15",
+      "frequency": "ANNUAL",
+      "dayCount": "ACT_365_FIXED",
+      "businessDayConvention": "PRECEDING",
+      "calendarId": "IN_SAMPLE",
+      "settlementLagDays": 2
+    },
+    "tradeDate": "2025-08-14",
+    "yield": { "rate": "0.0740", "compounding": "PERIODIC", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "CH-NEG-YIELD-2027",
+      "faceValue": "1000.00",
+      "currency": "CHF",
+      "couponRate": "0.0050",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2027-01-15",
+      "frequency": "ANNUAL",
+      "dayCount": "ACT_360",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-04-10",
+    "yield": { "rate": "-0.0075", "compounding": "PERIODIC", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "FINAL-COUPON-SINGLE-FLOW",
+      "faceValue": "100.00",
+      "currency": "USD",
+      "couponRate": "0.0800",
+      "issueDate": "2024-01-15",
+      "maturityDate": "2026-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_365_FIXED",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-09-01",
+    "yield": { "rate": "0.0500", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "CENTURY-BOND-2125",
+      "faceValue": "100.00",
+      "currency": "USD",
+      "couponRate": "0.0450",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2125-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_365_FIXED",
+      "businessDayConvention": "UNADJUSTED",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-04-10",
+    "yield": { "rate": "0.0520", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "ADJUSTED-ACCRUAL-2028",
+      "faceValue": "1000.00",
+      "currency": "INR",
+      "couponRate": "0.0710",
+      "issueDate": "2025-02-01",
+      "maturityDate": "2028-02-01",
+      "frequency": "QUARTERLY",
+      "dayCount": "ACT_ACT_ISDA",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "IN_SAMPLE",
+      "accrualRule": "ADJUSTED"
+    },
+    "settlementDate": "2025-05-05",
+    "yield": { "rate": "0.0685", "compounding": "PERIODIC", "compoundingFrequency": "QUARTERLY" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "HIGH-YIELD-DISTRESSED-2028",
+      "faceValue": "1000.00",
+      "currency": "USD",
+      "couponRate": "0.0950",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2028-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "THIRTY_360_US",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-04-10",
+    "yield": { "rate": "0.2450", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "SIMPLE-MONEY-MARKET-NOTE",
+      "faceValue": "10000.00",
+      "currency": "INR",
+      "couponRate": "0.0650",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2026-01-15",
+      "frequency": "ANNUAL",
+      "dayCount": "ACT_365_FIXED",
+      "businessDayConvention": "MODIFIED_FOLLOWING",
+      "calendarId": "IN_SAMPLE",
+      "yieldCompounding": "SIMPLE"
+    },
+    "settlementDate": "2025-04-10",
+    "yield": { "rate": "0.0630", "compounding": "SIMPLE", "compoundingFrequency": "ANNUAL" }
+  },
+  {
+    "termSheet": {
+      "instrumentId": "ON-COUPON-DATE-EXACT-PAR",
+      "faceValue": "100.00",
+      "currency": "USD",
+      "couponRate": "0.0600",
+      "issueDate": "2025-01-15",
+      "maturityDate": "2030-01-15",
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "THIRTY_360_US",
+      "businessDayConvention": "UNADJUSTED",
+      "calendarId": "WEEKEND_ONLY"
+    },
+    "settlementDate": "2025-07-15",
+    "yield": { "rate": "0.0600", "compounding": "PERIODIC", "compoundingFrequency": "SEMI_ANNUAL" }
+  }
+]
