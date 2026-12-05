@@ -48,11 +48,11 @@ import org.openjdk.jmh.util.Statistics;
 /**
  * Executes the Phase 9 JMH latency/throughput suite, thread-scaling benchmark,
  * pure-BigDecimal numeric deviation comparison, and 100k-input solver statistics,
- * writing the measured report to {@code docs/benchmarks.md}.
+ * writing the measured report to {@code target/benchmarks/benchmarks.md}.
  */
 public final class BenchmarkSuiteRunner {
 
-    private static final Path REPORT_PATH = Path.of("docs", "benchmarks.md");
+    private static final Path REPORT_PATH = Path.of("target", "benchmarks", "benchmarks.md");
 
     private BenchmarkSuiteRunner() {
     }

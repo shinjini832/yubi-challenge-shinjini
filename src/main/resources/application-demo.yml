@@ -9,5 +9,5 @@ logging:
 
 bondengine:
   demo:
-    sample-dir: data/sample
-    output-file: out/results.json
+    sample-dir: classpath:sample
+    output-file: target/demo-output/results.json

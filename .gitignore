@@ -7,7 +7,10 @@ target/
 hs_err_pid*
 replay_pid*
 
-# Generated outputs & JMH
+# Excluded docs, notes & generated artifacts
+docs/
+ai-log-notes.md
+PLAN.md
 out/
 jmh-result*.json
 jmh-result*.csv
@@ -24,7 +27,7 @@ jmh-result*.csv
 .DS_Store
 Thumbs.db
 
-# Python tooling (golden vector generator venv)
+# Python tooling
 .venv/
 __pycache__/
 *.pyc

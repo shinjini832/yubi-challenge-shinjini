@@ -44,7 +44,7 @@ class DemoCliRunnerTest {
                 curvePricingService,
                 elasticityService,
                 objectMapper,
-                "data/sample",
+                "classpath:sample",
                 outFile.toString());
 
         runner.run();

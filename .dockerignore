@@ -1,6 +1,9 @@
 .git/
 target/
 out/
+docs/
+ai-log-notes.md
+PLAN.md
 .venv/
 .idea/
 .vscode/

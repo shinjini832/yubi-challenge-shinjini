@@ -12,7 +12,7 @@ from pathlib import Path
 import QuantLib as ql
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 GOLDEN_DIR = REPO_ROOT / "tests" / "resources" / "golden"
 CALENDARS_DIR = REPO_ROOT / "src" / "main" / "resources" / "calendars"
 

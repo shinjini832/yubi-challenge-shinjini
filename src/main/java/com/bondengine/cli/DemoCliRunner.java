@@ -23,6 +23,8 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -40,8 +42,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * Non-interactive CLI runner active under the {@code demo} Spring profile.
- * Reads sample JSON datasets from {@code data/sample/}, prices all bonds, verifies invariants,
- * prints a results table, writes {@code out/results.json}, and exits with code 0 (or non-zero on failure).
+ * Reads sample JSON datasets from the classpath ({@code classpath:sample}) or an explicit directory,
+ * prices all bonds, verifies invariants, prints a results table, writes
+ * {@code target/demo-output/results.json}, and exits with code 0 (or non-zero on failure).
  */
 @Component
 @Profile("demo")
@@ -52,7 +55,7 @@ public class DemoCliRunner implements CommandLineRunner, ExitCodeGenerator {
     private final CurvePricingService curvePricingService;
     private final ElasticityService elasticityService;
     private final ObjectMapper objectMapper;
-    private final Path sampleDir;
+    private final String sampleLocation;
     private final Path outputFile;
 
     private int exitCode = 0;
@@ -63,14 +66,14 @@ public class DemoCliRunner implements CommandLineRunner, ExitCodeGenerator {
             CurvePricingService curvePricingService,
             ElasticityService elasticityService,
             ObjectMapper objectMapper,
-            @Value("${bondengine.demo.sample-dir:data/sample}") String sampleDir,
-            @Value("${bondengine.demo.output-file:out/results.json}") String outputFile) {
+            @Value("${bondengine.demo.sample-dir:classpath:sample}") String sampleLocation,
+            @Value("${bondengine.demo.output-file:target/demo-output/results.json}") String outputFile) {
         this.scheduleService = scheduleService;
         this.pricingService = pricingService;
         this.curvePricingService = curvePricingService;
         this.elasticityService = elasticityService;
         this.objectMapper = objectMapper.copy().enable(SerializationFeature.INDENT_OUTPUT);
-        this.sampleDir = Path.of(sampleDir);
+        this.sampleLocation = sampleLocation;
         this.outputFile = Path.of(outputFile);
     }
 
@@ -97,16 +100,16 @@ public class DemoCliRunner implements CommandLineRunner, ExitCodeGenerator {
      * @throws Exception if sample files cannot be read or written
      */
     public int execute() throws Exception {
-        Path bondsPath = sampleDir.resolve("bonds.json");
-        Path curvesPath = sampleDir.resolve("curves.json");
-        Path bidsPath = sampleDir.resolve("elasticity_bids.json");
-
-        List<PriceRequest> bondRequests = objectMapper.readValue(
-                bondsPath.toFile(), new TypeReference<>() {});
-        List<SampleCurveEntry> curveEntries = objectMapper.readValue(
-                curvesPath.toFile(), new TypeReference<>() {});
-        SampleElasticityInput elasticityInput = objectMapper.readValue(
-                bidsPath.toFile(), SampleElasticityInput.class);
+        List<PriceRequest> bondRequests;
+        List<SampleCurveEntry> curveEntries;
+        SampleElasticityInput elasticityInput;
+        try (InputStream bondsIn = openSampleStream("bonds.json");
+                InputStream curvesIn = openSampleStream("curves.json");
+                InputStream bidsIn = openSampleStream("elasticity_bids.json")) {
+            bondRequests = objectMapper.readValue(bondsIn, new TypeReference<>() {});
+            curveEntries = objectMapper.readValue(curvesIn, new TypeReference<>() {});
+            elasticityInput = objectMapper.readValue(bidsIn, SampleElasticityInput.class);
+        }
 
         int invariantFailures = 0;
         List<Map<String, Object>> bondSummaries = new ArrayList<>();
@@ -236,6 +239,35 @@ public class DemoCliRunner implements CommandLineRunner, ExitCodeGenerator {
                 outputFile);
 
         return invariantFailures;
+    }
+
+    private InputStream openSampleStream(String fileName) throws IOException {
+        String loc = sampleLocation == null ? "classpath:sample" : sampleLocation.trim();
+        if (loc.startsWith("classpath:")) {
+            String base = loc.substring("classpath:".length());
+            while (base.startsWith("/")) {
+                base = base.substring(1);
+            }
+            while (base.endsWith("/")) {
+                base = base.substring(0, base.length() - 1);
+            }
+            String resourcePath = base.isEmpty() ? fileName : base + "/" + fileName;
+            InputStream cpStream = DemoCliRunner.class.getClassLoader().getResourceAsStream(resourcePath);
+            if (cpStream == null) {
+                throw new IOException("Sample resource not found on classpath: " + resourcePath);
+            }
+            return cpStream;
+        }
+        Path fsPath = Path.of(loc).resolve(fileName);
+        if (Files.exists(fsPath)) {
+            return Files.newInputStream(fsPath);
+        }
+        String fallbackCp = "sample/" + fileName;
+        InputStream fallback = DemoCliRunner.class.getClassLoader().getResourceAsStream(fallbackCp);
+        if (fallback != null) {
+            return fallback;
+        }
+        throw new IOException("Sample file not found at path " + fsPath + " or classpath " + fallbackCp);
     }
 
     private static boolean checkBondInvariants(

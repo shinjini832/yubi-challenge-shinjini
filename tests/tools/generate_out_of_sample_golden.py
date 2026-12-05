@@ -18,7 +18,7 @@ import QuantLib as ql
 SEED = 20260719
 NUM_CASES_PER_CALENDAR = 30
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_PATH = REPO_ROOT / "tests" / "resources" / "golden" / "out_of_sample_vectors.json"
 INDIA_CAL_PATH = REPO_ROOT / "src" / "main" / "resources" / "calendars" / "india-sample.json"
 
