@@ -1,0 +1,577 @@
+{
+  "quantlibVersion": "1.38",
+  "vectors": [
+    {
+      "label": "regular_semi_annual_icma",
+      "faceValue": 1000.0,
+      "couponRate": 0.0725,
+      "issueDate": "2025-01-15",
+      "maturityDate": "2027-01-15",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "bdc": "MODIFIED_FOLLOWING",
+      "dateGen": 0,
+      "eom": false,
+      "calendarId": "WEEKEND_ONLY",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-01-15",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 36.25
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 36.25
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 36.25
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-07-15",
+          "accrualEnd": "2027-01-15",
+          "paymentDate": "2027-01-15",
+          "amount": 36.25
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2027-01-15",
+          "amount": 1000.0
+        }
+      ]
+    },
+    {
+      "label": "short_first_stub_backward",
+      "faceValue": 100.0,
+      "couponRate": 0.06,
+      "issueDate": "2025-03-01",
+      "maturityDate": "2027-01-15",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "bdc": "FOLLOWING",
+      "dateGen": 0,
+      "eom": false,
+      "calendarId": "WEEKEND_ONLY",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-03-01",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 2.2541436464
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 3.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 3.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-07-15",
+          "accrualEnd": "2027-01-15",
+          "paymentDate": "2027-01-15",
+          "amount": 3.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2027-01-15",
+          "amount": 100.0
+        }
+      ]
+    },
+    {
+      "label": "long_first_stub_forward",
+      "faceValue": 10000.0,
+      "couponRate": 0.055,
+      "issueDate": "2024-11-01",
+      "maturityDate": "2026-07-15",
+      "firstCouponDate": "2025-07-15",
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "bdc": "MODIFIED_FOLLOWING",
+      "dateGen": 1,
+      "eom": false,
+      "calendarId": "WEEKEND_ONLY",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2024-11-01",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 387.0923913043
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 275.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 275.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-07-15",
+          "amount": 10000.0
+        }
+      ]
+    },
+    {
+      "label": "short_last_stub_forward",
+      "faceValue": 100.0,
+      "couponRate": 0.048,
+      "issueDate": "2025-01-15",
+      "maturityDate": "2026-10-01",
+      "firstCouponDate": "2025-07-15",
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_365_FIXED",
+      "bdc": "PRECEDING",
+      "dateGen": 1,
+      "eom": false,
+      "calendarId": "WEEKEND_ONLY",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-01-15",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 2.3802739726
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 2.4197260274
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 2.3802739726
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-07-15",
+          "accrualEnd": "2026-10-01",
+          "paymentDate": "2026-10-01",
+          "amount": 1.0257534247
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-10-01",
+          "amount": 100.0
+        }
+      ]
+    },
+    {
+      "label": "quarterly_30_360_us",
+      "faceValue": 5000.0,
+      "couponRate": 0.08,
+      "issueDate": "2025-01-31",
+      "maturityDate": "2026-01-31",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "QUARTERLY",
+      "dayCount": "THIRTY_360_US",
+      "bdc": "MODIFIED_FOLLOWING",
+      "dateGen": 0,
+      "eom": true,
+      "calendarId": "WEEKEND_ONLY",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-01-31",
+          "accrualEnd": "2025-04-30",
+          "paymentDate": "2025-04-30",
+          "amount": 100.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-04-30",
+          "accrualEnd": "2025-07-31",
+          "paymentDate": "2025-07-31",
+          "amount": 100.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-31",
+          "accrualEnd": "2025-10-31",
+          "paymentDate": "2025-10-31",
+          "amount": 100.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-10-31",
+          "accrualEnd": "2026-01-31",
+          "paymentDate": "2026-01-30",
+          "amount": 100.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-01-30",
+          "amount": 5000.0
+        }
+      ]
+    },
+    {
+      "label": "annual_isda_leap",
+      "faceValue": 100.0,
+      "couponRate": 0.05,
+      "issueDate": "2023-10-15",
+      "maturityDate": "2026-10-15",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "ANNUAL",
+      "dayCount": "ACT_ACT_ISDA",
+      "bdc": "UNADJUSTED",
+      "dateGen": 0,
+      "eom": false,
+      "calendarId": "WEEKEND_ONLY",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2023-10-15",
+          "accrualEnd": "2024-10-15",
+          "paymentDate": "2024-10-15",
+          "amount": 5.0029193802
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2024-10-15",
+          "accrualEnd": "2025-10-15",
+          "paymentDate": "2025-10-15",
+          "amount": 4.9970806198
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-10-15",
+          "accrualEnd": "2026-10-15",
+          "paymentDate": "2026-10-15",
+          "amount": 5.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-10-15",
+          "amount": 100.0
+        }
+      ]
+    },
+    {
+      "label": "regular_semi_annual_icma",
+      "faceValue": 1000.0,
+      "couponRate": 0.0725,
+      "issueDate": "2025-01-15",
+      "maturityDate": "2027-01-15",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "bdc": "MODIFIED_FOLLOWING",
+      "dateGen": 0,
+      "eom": false,
+      "calendarId": "IN_SAMPLE",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-01-15",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 36.25
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 36.25
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 36.25
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-07-15",
+          "accrualEnd": "2027-01-15",
+          "paymentDate": "2027-01-15",
+          "amount": 36.25
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2027-01-15",
+          "amount": 1000.0
+        }
+      ]
+    },
+    {
+      "label": "short_first_stub_backward",
+      "faceValue": 100.0,
+      "couponRate": 0.06,
+      "issueDate": "2025-03-01",
+      "maturityDate": "2027-01-15",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "bdc": "FOLLOWING",
+      "dateGen": 0,
+      "eom": false,
+      "calendarId": "IN_SAMPLE",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-03-01",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 2.2541436464
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 3.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 3.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-07-15",
+          "accrualEnd": "2027-01-15",
+          "paymentDate": "2027-01-15",
+          "amount": 3.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2027-01-15",
+          "amount": 100.0
+        }
+      ]
+    },
+    {
+      "label": "long_first_stub_forward",
+      "faceValue": 10000.0,
+      "couponRate": 0.055,
+      "issueDate": "2024-11-01",
+      "maturityDate": "2026-07-15",
+      "firstCouponDate": "2025-07-15",
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_ACT_ICMA",
+      "bdc": "MODIFIED_FOLLOWING",
+      "dateGen": 1,
+      "eom": false,
+      "calendarId": "IN_SAMPLE",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2024-11-01",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 387.0923913043
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 275.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 275.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-07-15",
+          "amount": 10000.0
+        }
+      ]
+    },
+    {
+      "label": "short_last_stub_forward",
+      "faceValue": 100.0,
+      "couponRate": 0.048,
+      "issueDate": "2025-01-15",
+      "maturityDate": "2026-10-01",
+      "firstCouponDate": "2025-07-15",
+      "penultimateCouponDate": null,
+      "frequency": "SEMI_ANNUAL",
+      "dayCount": "ACT_365_FIXED",
+      "bdc": "PRECEDING",
+      "dateGen": 1,
+      "eom": false,
+      "calendarId": "IN_SAMPLE",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-01-15",
+          "accrualEnd": "2025-07-15",
+          "paymentDate": "2025-07-15",
+          "amount": 2.3802739726
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-15",
+          "accrualEnd": "2026-01-15",
+          "paymentDate": "2026-01-15",
+          "amount": 2.4197260274
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-01-15",
+          "accrualEnd": "2026-07-15",
+          "paymentDate": "2026-07-15",
+          "amount": 2.3802739726
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2026-07-15",
+          "accrualEnd": "2026-10-01",
+          "paymentDate": "2026-10-01",
+          "amount": 1.0257534247
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-10-01",
+          "amount": 100.0
+        }
+      ]
+    },
+    {
+      "label": "quarterly_30_360_us",
+      "faceValue": 5000.0,
+      "couponRate": 0.08,
+      "issueDate": "2025-01-31",
+      "maturityDate": "2026-01-31",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "QUARTERLY",
+      "dayCount": "THIRTY_360_US",
+      "bdc": "MODIFIED_FOLLOWING",
+      "dateGen": 0,
+      "eom": true,
+      "calendarId": "IN_SAMPLE",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-01-31",
+          "accrualEnd": "2025-04-30",
+          "paymentDate": "2025-04-30",
+          "amount": 100.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-04-30",
+          "accrualEnd": "2025-07-31",
+          "paymentDate": "2025-07-31",
+          "amount": 100.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-07-31",
+          "accrualEnd": "2025-10-31",
+          "paymentDate": "2025-10-31",
+          "amount": 100.0
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-10-31",
+          "accrualEnd": "2026-01-31",
+          "paymentDate": "2026-01-30",
+          "amount": 100.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-01-30",
+          "amount": 5000.0
+        }
+      ]
+    },
+    {
+      "label": "annual_isda_leap",
+      "faceValue": 100.0,
+      "couponRate": 0.05,
+      "issueDate": "2023-10-15",
+      "maturityDate": "2026-10-15",
+      "firstCouponDate": null,
+      "penultimateCouponDate": null,
+      "frequency": "ANNUAL",
+      "dayCount": "ACT_ACT_ISDA",
+      "bdc": "UNADJUSTED",
+      "dateGen": 0,
+      "eom": false,
+      "calendarId": "IN_SAMPLE",
+      "cashFlows": [
+        {
+          "type": "COUPON",
+          "accrualStart": "2023-10-15",
+          "accrualEnd": "2024-10-15",
+          "paymentDate": "2024-10-15",
+          "amount": 5.0029193802
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2024-10-15",
+          "accrualEnd": "2025-10-15",
+          "paymentDate": "2025-10-15",
+          "amount": 4.9970806198
+        },
+        {
+          "type": "COUPON",
+          "accrualStart": "2025-10-15",
+          "accrualEnd": "2026-10-15",
+          "paymentDate": "2026-10-15",
+          "amount": 5.0
+        },
+        {
+          "type": "REDEMPTION",
+          "paymentDate": "2026-10-15",
+          "amount": 100.0
+        }
+      ]
+    }
+  ]
+}
