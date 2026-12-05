@@ -1,0 +1,29 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# Generated outputs & JMH
+out/
+jmh-result*.json
+jmh-result*.csv
+*.jfr
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Python tooling (golden vector generator venv)
+.venv/
+__pycache__/
+*.pyc

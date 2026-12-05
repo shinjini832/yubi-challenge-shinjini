@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: bond-pricing-engine
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
