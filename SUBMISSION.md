@@ -1,8 +1,10 @@
-Problem 1 - High-Precision Bond Pricing Engine
-Candidate Name: Shinjini Srivastava
-Institution & Roll Identifier: 23BCE10662
-GitHub Repository Link: https://github.com/shinjini832/yubi-challenge-shinjini
-Target Commit Hash: <set prior to freeze>
+# Problem 1 - High-Precision Bond Pricing Engine
+
+**Submission Header:** Problem 1 - High-Precision Bond Pricing Engine
+**Candidate Name:** Shinjini Srivastava
+**Institution & Roll Identifier:** VIT | 23BCE10662
+**GitHub Repository Link:** https://github.com/shinjini832/yubi-challenge-shinjini
+**Target Commit Hash:** <paste exact 7-40 character SHA here>
 
 ## 1. Problem Definition
 Fixed-income pricing demands deterministic precision across varied market conventions—frequencies, odd stubs, amortizing schedules, day-count rules, holiday calendars, ex-coupon windows, `T+n` settlement, curves, and Z-spreads—at sub-microsecond batch throughput. Evaluating fractional-exponent discounting via pure `BigDecimal` Taylor series cripples speed, whereas `Math.pow`, mutable calendars, or unordered maps break cross-platform reproducibility. Evaluators require zero hardcoding across unseen term sheets and one-command execution under 3 minutes.
