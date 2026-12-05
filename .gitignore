@@ -12,6 +12,7 @@ out/
 jmh-result*.json
 jmh-result*.csv
 *.jfr
+.jqwik-database
 
 # IDE & OS
 .idea/
