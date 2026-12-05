@@ -1,16 +1,13 @@
 IMAGE_NAME ?= bond-pricing-engine:1.0.0
-MAVEN_VERSION_GUARD ?=
+BUILD_IMAGE := maven@sha256:2fa8b35172589aafa259fe953f4829859169bb0516f28f2b5a027c7c52017bee
+MAVEN_CACHE_VOLUME ?= bond-engine-m2-cache
 MAX_SUBMISSION_WORDS := 800
 
-ifeq ($(OS),Windows_NT)
-	MVNW := mvnw.cmd
-	CP_SEP := ;
-	NULL_DEV := nul
-else
-	MVNW := ./mvnw
-	CP_SEP := :
-	NULL_DEV := /dev/null
-endif
+DOCKER_MVNW := docker run --rm \
+	-v "$(CURDIR):/workspace" \
+	-v "$(MAVEN_CACHE_VOLUME):/root/.m2" \
+	-w /workspace \
+	$(BUILD_IMAGE) ./mvnw
 
 .PHONY: run test bench serve verify wordcount docker-build clean
 
@@ -21,11 +18,16 @@ run: docker-build
 	docker run --rm -v "$(CURDIR)/data/sample:/app/data/sample:ro" $(IMAGE_NAME) --spring.profiles.active=demo
 
 test:
-	$(MVNW) -B test
+	$(DOCKER_MVNW) -B test
 
 bench:
-	$(MVNW) -q -B -Pbench test-compile
-	java -Xms512m -Xmx2g -cp "target/test-classes$(CP_SEP)target/classes$(CP_SEP)target/bench-lib/*" com.bondengine.bench.BenchmarkSuiteRunner docs/benchmarks.md
+	$(DOCKER_MVNW) -q -B -Pbench test-compile
+	docker run --rm \
+		-v "$(CURDIR):/workspace" \
+		-v "$(MAVEN_CACHE_VOLUME):/root/.m2" \
+		-w /workspace \
+		$(BUILD_IMAGE) \
+		java -Xms512m -Xmx2g -cp "target/test-classes:target/classes:target/bench-lib/*" com.bondengine.bench.BenchmarkSuiteRunner docs/benchmarks.md
 
 serve: docker-build
 	docker run --rm -p 8080:8080 $(IMAGE_NAME) --spring.profiles.active=default
@@ -39,7 +41,7 @@ wordcount:
 	fi
 
 verify: wordcount
-	$(MVNW) -B clean verify
+	$(DOCKER_MVNW) -B clean verify
 
 clean:
-	$(MVNW) -q clean
+	$(DOCKER_MVNW) -q clean
