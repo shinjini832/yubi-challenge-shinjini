@@ -16,6 +16,7 @@ public final class ConfigurableHolidayCalendar implements HolidayCalendar {
     private final String id;
     private final Set<DayOfWeek> weekendDays;
     private final Set<LocalDate> holidays;
+    private final int cachedHashCode;
 
     /**
      * Creates an immutable calendar instance.
@@ -35,6 +36,7 @@ public final class ConfigurableHolidayCalendar implements HolidayCalendar {
                 ? Collections.emptySet()
                 : Collections.unmodifiableSet(EnumSet.copyOf(weekendDays));
         this.holidays = Collections.unmodifiableSet(new TreeSet<>(holidays));
+        this.cachedHashCode = Objects.hash(this.id, this.weekendDays, this.holidays);
     }
 
     @Override
@@ -79,7 +81,7 @@ public final class ConfigurableHolidayCalendar implements HolidayCalendar {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, weekendDays, holidays);
+        return cachedHashCode;
     }
 
     @Override

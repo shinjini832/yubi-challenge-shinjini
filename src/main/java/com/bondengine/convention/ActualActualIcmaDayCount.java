@@ -38,63 +38,78 @@ public final class ActualActualIcmaDayCount implements DayCountConvention {
         LocalDate refPeriodStart = d3 != null ? d3 : d1;
         LocalDate refPeriodEnd = d4 != null ? d4 : d2;
 
-        if (!refPeriodEnd.isAfter(refPeriodStart)) {
+        long refStartEpoch = refPeriodStart.toEpochDay();
+        long refEndEpoch = refPeriodEnd.toEpochDay();
+        if (refEndEpoch <= refStartEpoch) {
             throw new IllegalArgumentException(
                     "Reference period end must be after start: " + refPeriodStart + " .. " + refPeriodEnd);
         }
 
         // Estimate reference period length in months (matches QuantLib ActualActual::ISMA_Impl)
-        long refDays = ChronoUnit.DAYS.between(refPeriodStart, refPeriodEnd);
+        long refDays = refEndEpoch - refStartEpoch;
         int months = (int) Math.round(12.0 * refDays / 365.0);
         if (months == 0) {
             refPeriodStart = d1;
             refPeriodEnd = d1.plusYears(1);
+            refStartEpoch = refPeriodStart.toEpochDay();
+            refEndEpoch = refPeriodEnd.toEpochDay();
             months = 12;
         }
         double period = months / 12.0;
 
-        if (!d2.isAfter(refPeriodEnd)) {
-            if (!d1.isBefore(refPeriodStart)) {
-                double denom = ChronoUnit.DAYS.between(refPeriodStart, refPeriodEnd);
-                return period * ChronoUnit.DAYS.between(d1, d2) / denom;
+        long d1Epoch = d1.toEpochDay();
+        long d2Epoch = d2.toEpochDay();
+
+        if (d2Epoch <= refEndEpoch) {
+            if (d1Epoch >= refStartEpoch) {
+                if (d1Epoch == refStartEpoch && d2Epoch == refEndEpoch) {
+                    return period;
+                }
+                return period * (d2Epoch - d1Epoch) / (double) (refEndEpoch - refStartEpoch);
             }
             // Start precedes reference period: step backward by regular month intervals
             LocalDate newRefStart = refPeriodStart;
-            LocalDate newRefEnd = refPeriodEnd;
+            long newRefStartEpoch = refStartEpoch;
+            long newRefEndEpoch = refEndEpoch;
             double sum = 0.0;
-            LocalDate curEnd = d2;
-            while (d1.isBefore(newRefStart)) {
-                double denom = ChronoUnit.DAYS.between(newRefStart, newRefEnd);
-                if (!curEnd.isBefore(newRefStart)) {
-                    sum += period * ChronoUnit.DAYS.between(newRefStart, curEnd) / denom;
-                    curEnd = newRefStart;
+            long curEndEpoch = d2Epoch;
+            while (d1Epoch < newRefStartEpoch) {
+                double denom = newRefEndEpoch - newRefStartEpoch;
+                if (curEndEpoch >= newRefStartEpoch) {
+                    sum += period * (curEndEpoch - newRefStartEpoch) / denom;
+                    curEndEpoch = newRefStartEpoch;
                 }
-                newRefEnd = newRefStart;
-                newRefStart = newRefEnd.minusMonths(months);
+                newRefEndEpoch = newRefStartEpoch;
+                newRefStart = newRefStart.minusMonths(months);
+                newRefStartEpoch = newRefStart.toEpochDay();
             }
-            double denom = ChronoUnit.DAYS.between(newRefStart, newRefEnd);
-            sum += period * ChronoUnit.DAYS.between(d1, curEnd) / denom;
+            double denom = newRefEndEpoch - newRefStartEpoch;
+            sum += period * (curEndEpoch - d1Epoch) / denom;
             return sum;
         }
 
         // Long period extending past refPeriodEnd: step forward by regular month intervals
         double sum = 0.0;
-        if (d1.isBefore(refPeriodStart)) {
+        if (d1Epoch < refStartEpoch) {
             sum += computeForward(d1, refPeriodStart, refPeriodStart.minusMonths(months), refPeriodStart);
-            d1 = refPeriodStart;
+            d1Epoch = refStartEpoch;
         }
-        double firstDenom = ChronoUnit.DAYS.between(refPeriodStart, refPeriodEnd);
-        sum += period * ChronoUnit.DAYS.between(d1, refPeriodEnd) / firstDenom;
+        double firstDenom = refEndEpoch - refStartEpoch;
+        sum += period * (refEndEpoch - d1Epoch) / firstDenom;
 
         LocalDate newRefStart = refPeriodEnd;
+        long newRefStartEpoch = refEndEpoch;
         LocalDate newRefEnd = refPeriodEnd.plusMonths(months);
-        while (d2.isAfter(newRefEnd)) {
+        long newRefEndEpoch = newRefEnd.toEpochDay();
+        while (d2Epoch > newRefEndEpoch) {
             sum += period;
             newRefStart = newRefEnd;
+            newRefStartEpoch = newRefEndEpoch;
             newRefEnd = newRefStart.plusMonths(months);
+            newRefEndEpoch = newRefEnd.toEpochDay();
         }
-        double lastDenom = ChronoUnit.DAYS.between(newRefStart, newRefEnd);
-        sum += period * ChronoUnit.DAYS.between(newRefStart, d2) / lastDenom;
+        double lastDenom = newRefEndEpoch - newRefStartEpoch;
+        sum += period * (d2Epoch - newRefStartEpoch) / lastDenom;
         return sum;
     }
 }

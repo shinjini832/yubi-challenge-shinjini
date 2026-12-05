@@ -102,24 +102,12 @@ public class PricingService {
                 : 1;
         double y = yield.rate().doubleValue();
 
-        double pvSum = 0.0;
-        double weightedT = 0.0;
-        double dPdy = 0.0;
-        double d2Pdy2 = 0.0;
-
-        for (int i = 0; i < projected.amounts().length; i++) {
-            double cf = projected.amounts()[i];
-            double t = projected.times()[i];
-            double df = compounding.discountFactor(y, t, yieldFreq);
-            double dDf = compounding.discountFactorDerivative(y, t, yieldFreq);
-            double d2Df = compounding.discountFactorSecondDerivative(y, t, yieldFreq);
-
-            double pv = cf * df;
-            pvSum += pv;
-            weightedT += t * pv;
-            dPdy += cf * dDf;
-            d2Pdy2 += cf * d2Df;
-        }
+        double[] metrics = new double[4];
+        compounding.evaluatePriceAndRisk(y, yieldFreq, projected.amounts(), projected.times(), metrics);
+        double pvSum = metrics[0];
+        double weightedT = metrics[1];
+        double dPdy = metrics[2];
+        double d2Pdy2 = metrics[3];
 
         BigDecimal dirtyPrice = NumericConstants.toOutputDecimal(pvSum);
         BigDecimal accrued = NumericConstants.roundOutput(projected.accruedInterest());

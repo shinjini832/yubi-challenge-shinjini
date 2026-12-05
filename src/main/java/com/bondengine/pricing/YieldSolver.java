@@ -21,6 +21,15 @@ public final class YieldSolver {
 
     private static final int MAX_BRACKET_EXPANSIONS = 80;
 
+    /**
+     * Solver output pairing the converged root with exact iteration count.
+     *
+     * @param root       converged root value
+     * @param iterations number of hybrid Newton/bisection iterations executed
+     */
+    public record SolveResult(double root, int iterations) {
+    }
+
     private YieldSolver() {
     }
 
@@ -37,6 +46,19 @@ public final class YieldSolver {
      * @throws YieldNotFoundException if no root can be bracketed or the solver fails to converge
      */
     public static double solve(
+            double[] cashFlows,
+            double[] times,
+            CompoundingConvention compounding,
+            int yieldFrequency,
+            double dirtyTarget,
+            double initialGuess) {
+        return solveWithStats(cashFlows, times, compounding, yieldFrequency, dirtyTarget, initialGuess).root();
+    }
+
+    /**
+     * Solves for yield {@code y} and returns both the root and iteration count for solver diagnostics.
+     */
+    public static SolveResult solveWithStats(
             double[] cashFlows,
             double[] times,
             CompoundingConvention compounding,
@@ -67,7 +89,7 @@ public final class YieldSolver {
         }
         if (maxT == 0.0 || dirtyTarget <= cfAtZeroT) {
             if (maxT == 0.0 && Math.abs(dirtyTarget - cfAtZeroT) <= 1e-12) {
-                return 0.0;
+                return new SolveResult(0.0, 0);
             }
             throw new YieldNotFoundException(
                     "Target dirty price (" + dirtyTarget + ") is unreachable for given cash-flow times");
@@ -79,9 +101,9 @@ public final class YieldSolver {
             case CONTINUOUS -> -1e9;
         };
 
-        return solveBracketed(
+        return solveBracketedCore(
                 y -> evalPrice(cashFlows, times, compounding, yieldFrequency, y),
-                y -> evalDerivative(cashFlows, times, compounding, yieldFrequency, y),
+                (y, out2) -> compounding.evaluatePriceAndFirstDerivative(y, yieldFrequency, cashFlows, times, out2),
                 domainMin,
                 compounding.type() == com.bondengine.convention.CompoundingType.CONTINUOUS,
                 dirtyTarget,
@@ -91,18 +113,47 @@ public final class YieldSolver {
     /**
      * General bracketed hybrid Newton-Raphson + bisection solver for any strictly decreasing
      * pricing function {@code priceFn(y)} with analytic derivative {@code derivFn(y)}.
-     *
-     * @param priceFn         monotonically decreasing price function
-     * @param derivFn         first derivative {@code dP/dy <= 0}
-     * @param domainMin       strict lower asymptote for {@code y}
-     * @param unboundedBelow  true if {@code priceFn} has no finite lower asymptote (exponential/continuous)
-     * @param dirtyTarget     strictly positive target dirty price
-     * @param initialGuess    initial iterate
-     * @return solved root within {@link #YIELD_TOLERANCE}
      */
     public static double solveBracketed(
             java.util.function.DoubleUnaryOperator priceFn,
             java.util.function.DoubleUnaryOperator derivFn,
+            double domainMin,
+            boolean unboundedBelow,
+            double dirtyTarget,
+            double initialGuess) {
+        return solveBracketedWithStats(priceFn, derivFn, domainMin, unboundedBelow, dirtyTarget, initialGuess).root();
+    }
+
+    /**
+     * General bracketed hybrid solver returning both root and iteration count.
+     */
+    public static SolveResult solveBracketedWithStats(
+            java.util.function.DoubleUnaryOperator priceFn,
+            java.util.function.DoubleUnaryOperator derivFn,
+            double domainMin,
+            boolean unboundedBelow,
+            double dirtyTarget,
+            double initialGuess) {
+        return solveBracketedCore(
+                priceFn,
+                (y, out2) -> {
+                    out2[0] = priceFn.applyAsDouble(y);
+                    out2[1] = derivFn.applyAsDouble(y);
+                },
+                domainMin,
+                unboundedBelow,
+                dirtyTarget,
+                initialGuess);
+    }
+
+    @FunctionalInterface
+    private interface PriceAndDerivFn {
+        void eval(double y, double[] out2);
+    }
+
+    private static SolveResult solveBracketedCore(
+            java.util.function.DoubleUnaryOperator priceFn,
+            PriceAndDerivFn priceAndDerivFn,
             double domainMin,
             boolean unboundedBelow,
             double dirtyTarget,
@@ -147,10 +198,10 @@ public final class YieldSolver {
         }
 
         if (fLow == 0.0) {
-            return low;
+            return new SolveResult(low, 0);
         }
         if (fHigh == 0.0) {
-            return high;
+            return new SolveResult(high, 0);
         }
 
         double y = (Double.isFinite(initialGuess) && initialGuess > low && initialGuess < high)
@@ -159,17 +210,18 @@ public final class YieldSolver {
         double prevWidth = high - low;
         int slowShrinkCount = 0;
 
-        for (int iter = 0; iter < MAX_ITERATIONS; iter++) {
-            double p = safeEval(priceFn, y);
-            double f = p - dirtyTarget;
-            double df = derivFn.applyAsDouble(y);
+        double[] pd = new double[2];
+        for (int iter = 1; iter <= MAX_ITERATIONS; iter++) {
+            boolean evaluated = safeEvalPair(priceAndDerivFn, y, pd);
+            double f = evaluated ? (pd[0] - dirtyTarget) : Double.NaN;
+            double df = evaluated ? pd[1] : Double.NaN;
 
             if (!Double.isFinite(f)) {
                 y = 0.5 * (low + high);
                 continue;
             }
             if (f == 0.0 || (high - low) <= YIELD_TOLERANCE) {
-                return y;
+                return new SolveResult(y, iter);
             }
 
             if (f > 0.0) {
@@ -180,7 +232,7 @@ public final class YieldSolver {
 
             double width = high - low;
             if (width <= YIELD_TOLERANCE) {
-                return 0.5 * (low + high);
+                return new SolveResult(0.5 * (low + high), iter);
             }
 
             boolean useNewton = Double.isFinite(df) && df < -1e-300;
@@ -206,14 +258,14 @@ public final class YieldSolver {
             double yNext = useNewton ? candidate : 0.5 * (low + high);
             if (useNewton && Math.abs(yNext - y) <= YIELD_TOLERANCE * 0.5
                     && Math.abs(f) <= 1e-11 * Math.max(1.0, dirtyTarget)) {
-                return yNext;
+                return new SolveResult(yNext, iter);
             }
             y = yNext;
         }
 
         double finalWidth = high - low;
         if (finalWidth <= 1e-9) {
-            return 0.5 * (low + high);
+            return new SolveResult(0.5 * (low + high), MAX_ITERATIONS);
         }
         throw new YieldNotFoundException(
                 "Solver failed to converge within " + MAX_ITERATIONS
@@ -228,6 +280,15 @@ public final class YieldSolver {
         }
     }
 
+    private static boolean safeEvalPair(PriceAndDerivFn fn, double x, double[] out2) {
+        try {
+            fn.eval(x, out2);
+            return true;
+        } catch (RuntimeException ex) {
+            return false;
+        }
+    }
+
     private static double evalPrice(
             double[] cashFlows,
             double[] times,
@@ -239,18 +300,5 @@ public final class YieldSolver {
             sum += cashFlows[i] * compounding.discountFactor(y, times[i], yieldFrequency);
         }
         return sum;
-    }
-
-    private static double evalDerivative(
-            double[] cashFlows,
-            double[] times,
-            CompoundingConvention compounding,
-            int yieldFrequency,
-            double y) {
-        double dp = 0.0;
-        for (int i = 0; i < cashFlows.length; i++) {
-            dp += cashFlows[i] * compounding.discountFactorDerivative(y, times[i], yieldFrequency);
-        }
-        return dp;
     }
 }

@@ -104,17 +104,31 @@ public final class BondFlowSupport {
                 accrued = computeAccrued(ts, dayCount, sf, settlementDate, exCoupon);
             }
 
-            BigDecimal effectiveInterest = exCoupon ? BigDecimal.ZERO : cf.interest();
-            amounts[j] = effectiveInterest.add(cf.principal()).doubleValue();
+            if (exCoupon || cf.interest().signum() == 0) {
+                amounts[j] = cf.principal().doubleValue();
+            } else if (cf.principal().signum() == 0) {
+                amounts[j] = cf.interest().doubleValue();
+            } else {
+                amounts[j] = cf.interest().add(cf.principal()).doubleValue();
+            }
             paymentDates[j] = cf.paymentDate();
 
             // Measure from the previous unadjusted coupon boundary (QuantLib CashFlows::npv convention)
-            double dt = dayCount.yearFraction(lastRefDate, cf.paymentDate(), sf.refStart(), sf.refEnd());
-            times[j] = refCumulativeTime + dt;
-
-            if (sf.refEnd().isAfter(lastRefDate) && !sf.refEnd().isAfter(cf.accrualEnd())) {
-                refCumulativeTime += dayCount.yearFraction(lastRefDate, sf.refEnd(), sf.refStart(), sf.refEnd());
+            boolean regularEnd = cf.paymentDate().equals(sf.refEnd())
+                    && sf.refEnd().isAfter(lastRefDate)
+                    && !sf.refEnd().isAfter(cf.accrualEnd());
+            if (regularEnd) {
+                double dt = dayCount.yearFraction(lastRefDate, sf.refEnd(), sf.refStart(), sf.refEnd());
+                times[j] = refCumulativeTime + dt;
+                refCumulativeTime += dt;
                 lastRefDate = sf.refEnd();
+            } else {
+                double dt = dayCount.yearFraction(lastRefDate, cf.paymentDate(), sf.refStart(), sf.refEnd());
+                times[j] = refCumulativeTime + dt;
+                if (sf.refEnd().isAfter(lastRefDate) && !sf.refEnd().isAfter(cf.accrualEnd())) {
+                    refCumulativeTime += dayCount.yearFraction(lastRefDate, sf.refEnd(), sf.refStart(), sf.refEnd());
+                    lastRefDate = sf.refEnd();
+                }
             }
         }
 
