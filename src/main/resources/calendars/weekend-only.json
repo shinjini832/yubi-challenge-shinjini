@@ -1,0 +1,5 @@
+{
+  "id": "WEEKEND_ONLY",
+  "weekendDays": ["SATURDAY", "SUNDAY"],
+  "holidays": []
+}
