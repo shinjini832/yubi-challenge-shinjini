@@ -1,6 +1,6 @@
 Problem 1 - High-Precision Bond Pricing Engine
-Candidate Name: <Candidate Full Name>
-Institution & Roll Identifier: <Institution | Roll Number>
+Candidate Name: Shinjini Srivastava
+Institution & Roll Identifier: 23BCE10662
 GitHub Repository Link: https://github.com/shinjini832/yubi-challenge-shinjini
 Target Commit Hash: <set prior to freeze>
 
