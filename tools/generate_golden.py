@@ -317,17 +317,284 @@ def build_schedule_vectors(cal_id: str, calendar: ql.Calendar) -> list[dict]:
     return vectors
 
 
+def build_pricing_vectors(cal_id: str, calendar: ql.Calendar) -> list[dict]:
+    day_counts = {
+        "THIRTY_360_US": ql.Thirty360(ql.Thirty360.USA),
+        "THIRTY_E_360": ql.Thirty360(ql.Thirty360.EurobondBasis),
+        "ACT_360": ql.Actual360(),
+        "ACT_365_FIXED": ql.Actual365Fixed(),
+        "ACT_ACT_ISDA": ql.ActualActual(ql.ActualActual.ISDA),
+        "ACT_ACT_ICMA": ql.ActualActual(ql.ActualActual.ISMA),
+    }
+    frequencies = {
+        "ANNUAL": ql.Annual,
+        "SEMI_ANNUAL": ql.Semiannual,
+        "QUARTERLY": ql.Quarterly,
+        "MONTHLY": ql.Monthly,
+    }
+    bdcs = {
+        "FOLLOWING": ql.Following,
+        "MODIFIED_FOLLOWING": ql.ModifiedFollowing,
+        "PRECEDING": ql.Preceding,
+        "UNADJUSTED": ql.Unadjusted,
+    }
+    compoundings = {
+        "PERIODIC": ql.Compounded,
+        "SIMPLE": ql.Simple,
+        "CONTINUOUS": ql.Continuous,
+    }
+
+    cases = [
+        {
+            "label": "par_on_coupon_date_semi_icma",
+            "faceValue": 100.0,
+            "couponRate": 0.07,
+            "issueDate": "2025-01-15",
+            "maturityDate": "2028-01-15",
+            "firstCouponDate": None,
+            "settlementDate": "2025-07-15",
+            "frequency": "SEMI_ANNUAL",
+            "dayCount": "ACT_ACT_ICMA",
+            "bdc": "MODIFIED_FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "SEMI_ANNUAL",
+            "yieldRate": 0.07,
+        },
+        {
+            "label": "between_coupons_semi_icma",
+            "faceValue": 1000.0,
+            "couponRate": 0.0725,
+            "issueDate": "2025-01-15",
+            "maturityDate": "2030-01-15",
+            "firstCouponDate": None,
+            "settlementDate": "2025-04-10",
+            "frequency": "SEMI_ANNUAL",
+            "dayCount": "ACT_ACT_ICMA",
+            "bdc": "MODIFIED_FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "SEMI_ANNUAL",
+            "yieldRate": 0.068,
+        },
+        {
+            "label": "thirty_360_us_discount",
+            "faceValue": 100.0,
+            "couponRate": 0.05,
+            "issueDate": "2025-02-28",
+            "maturityDate": "2029-02-28",
+            "firstCouponDate": None,
+            "settlementDate": "2025-05-15",
+            "frequency": "SEMI_ANNUAL",
+            "dayCount": "THIRTY_360_US",
+            "bdc": "UNADJUSTED",
+            "compounding": "PERIODIC",
+            "yieldFreq": "SEMI_ANNUAL",
+            "yieldRate": 0.085,
+        },
+        {
+            "label": "thirty_e_360_quarterly",
+            "faceValue": 500.0,
+            "couponRate": 0.06,
+            "issueDate": "2025-01-31",
+            "maturityDate": "2027-01-31",
+            "firstCouponDate": None,
+            "settlementDate": "2025-06-12",
+            "frequency": "QUARTERLY",
+            "dayCount": "THIRTY_E_360",
+            "bdc": "MODIFIED_FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "QUARTERLY",
+            "yieldRate": 0.045,
+        },
+        {
+            "label": "act_360_monthly_negative_yield",
+            "faceValue": 100.0,
+            "couponRate": 0.03,
+            "issueDate": "2025-01-15",
+            "maturityDate": "2026-07-15",
+            "firstCouponDate": None,
+            "settlementDate": "2025-04-02",
+            "frequency": "MONTHLY",
+            "dayCount": "ACT_360",
+            "bdc": "FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "MONTHLY",
+            "yieldRate": -0.025,
+        },
+        {
+            "label": "act_365_fixed_annual_continuous",
+            "faceValue": 1000.0,
+            "couponRate": 0.075,
+            "issueDate": "2024-06-01",
+            "maturityDate": "2029-06-01",
+            "firstCouponDate": None,
+            "settlementDate": "2025-09-10",
+            "frequency": "ANNUAL",
+            "dayCount": "ACT_365_FIXED",
+            "bdc": "PRECEDING",
+            "compounding": "CONTINUOUS",
+            "yieldFreq": "ANNUAL",
+            "yieldRate": 0.062,
+        },
+        {
+            "label": "act_act_isda_leap_boundary",
+            "faceValue": 100.0,
+            "couponRate": 0.065,
+            "issueDate": "2023-10-15",
+            "maturityDate": "2027-10-15",
+            "firstCouponDate": None,
+            "settlementDate": "2024-02-01",
+            "frequency": "SEMI_ANNUAL",
+            "dayCount": "ACT_ACT_ISDA",
+            "bdc": "UNADJUSTED",
+            "compounding": "PERIODIC",
+            "yieldFreq": "SEMI_ANNUAL",
+            "yieldRate": 0.071,
+        },
+        {
+            "label": "short_first_stub_icma",
+            "faceValue": 100.0,
+            "couponRate": 0.06,
+            "issueDate": "2025-03-01",
+            "maturityDate": "2028-01-15",
+            "firstCouponDate": None,
+            "settlementDate": "2025-05-05",
+            "frequency": "SEMI_ANNUAL",
+            "dayCount": "ACT_ACT_ICMA",
+            "bdc": "MODIFIED_FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "SEMI_ANNUAL",
+            "yieldRate": 0.055,
+        },
+        {
+            "label": "long_first_stub_icma",
+            "faceValue": 100.0,
+            "couponRate": 0.07,
+            "issueDate": "2024-11-01",
+            "maturityDate": "2027-07-15",
+            "firstCouponDate": "2025-07-15",
+            "settlementDate": "2024-12-01",
+            "frequency": "SEMI_ANNUAL",
+            "dayCount": "ACT_ACT_ICMA",
+            "bdc": "MODIFIED_FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "SEMI_ANNUAL",
+            "yieldRate": 0.065,
+        },
+        {
+            "label": "final_coupon_period_single_flow",
+            "faceValue": 100.0,
+            "couponRate": 0.08,
+            "issueDate": "2024-01-15",
+            "maturityDate": "2026-01-15",
+            "firstCouponDate": None,
+            "settlementDate": "2025-09-01",
+            "frequency": "SEMI_ANNUAL",
+            "dayCount": "ACT_365_FIXED",
+            "bdc": "MODIFIED_FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "SEMI_ANNUAL",
+            "yieldRate": 0.05,
+        },
+        {
+            "label": "zero_coupon_bond_annual",
+            "faceValue": 1000.0,
+            "couponRate": 0.0,
+            "issueDate": "2025-01-15",
+            "maturityDate": "2030-01-15",
+            "firstCouponDate": None,
+            "settlementDate": "2025-06-15",
+            "frequency": "ZERO",
+            "dayCount": "ACT_365_FIXED",
+            "bdc": "MODIFIED_FOLLOWING",
+            "compounding": "PERIODIC",
+            "yieldFreq": "ANNUAL",
+            "yieldRate": 0.064,
+        },
+    ]
+
+    vectors = []
+    for spec in cases:
+        d_issue = to_ql_date(spec["issueDate"])
+        d_mat = to_ql_date(spec["maturityDate"])
+        d_settle = to_ql_date(spec["settlementDate"])
+        ql_bdc = bdcs[spec["bdc"]]
+        ql_dc = day_counts[spec["dayCount"]]
+        ql_comp = compoundings[spec["compounding"]]
+        ql_yfreq = frequencies[spec["yieldFreq"]]
+        y = spec["yieldRate"]
+
+        if spec["frequency"] == "ZERO":
+            bond = ql.ZeroCouponBond(0, calendar, spec["faceValue"], d_mat, ql_bdc, 100.0, d_issue)
+        else:
+            ql_freq = frequencies[spec["frequency"]]
+            d_first = to_ql_date(spec["firstCouponDate"]) if spec["firstCouponDate"] else ql.Date()
+            date_gen = ql.DateGeneration.Forward if spec["firstCouponDate"] else ql.DateGeneration.Backward
+            eom = (
+                (d_issue.dayOfMonth() == ql.Date.endOfMonth(d_issue).dayOfMonth())
+                and (d_mat.dayOfMonth() == ql.Date.endOfMonth(d_mat).dayOfMonth())
+            )
+            sched = ql.Schedule(
+                d_issue,
+                d_mat,
+                ql.Period(ql_freq),
+                calendar,
+                ql.Unadjusted,
+                ql.Unadjusted,
+                date_gen,
+                eom,
+                d_first,
+            )
+            bond = ql.FixedRateBond(
+                0,
+                spec["faceValue"],
+                sched,
+                [spec["couponRate"]],
+                ql_dc,
+                ql_bdc,
+                100.0,
+                d_issue,
+                calendar,
+            )
+
+        scale = spec["faceValue"] / 100.0
+        clean = bond.cleanPrice(y, ql_dc, ql_comp, ql_yfreq, d_settle) * scale
+        dirty = bond.dirtyPrice(y, ql_dc, ql_comp, ql_yfreq, d_settle) * scale
+        accrued = bond.accruedAmount(d_settle) * scale
+        ir = ql.InterestRate(y, ql_dc, ql_comp, ql_yfreq)
+        mac = (
+            round(ql.BondFunctions.duration(bond, ir, ql.Duration.Macaulay, d_settle), 12)
+            if spec["compounding"] == "PERIODIC"
+            else None
+        )
+        mod = round(ql.BondFunctions.duration(bond, ir, ql.Duration.Modified, d_settle), 12)
+        conv = round(ql.BondFunctions.convexity(bond, ir, d_settle), 12)
+
+        vectors.append({
+            **spec,
+            "calendarId": cal_id,
+            "cleanPrice": round(clean, 12),
+            "dirtyPrice": round(dirty, 12),
+            "accruedInterest": round(accrued, 12),
+            "macaulayDuration": mac,
+            "modifiedDuration": mod,
+            "convexity": conv,
+        })
+    return vectors
+
+
 def main() -> None:
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
     dc_out = GOLDEN_DIR / "daycount_vectors.json"
     bdc_out = GOLDEN_DIR / "business_day_vectors.json"
     sched_out = GOLDEN_DIR / "schedule_vectors.json"
+    price_out = GOLDEN_DIR / "pricing_vectors.json"
 
     dc_data = build_daycount_vectors()
 
-    # Generate WEEKEND_ONLY schedules BEFORE mutating ql.WeekendsOnly() with India holidays.
+    # Generate WEEKEND_ONLY schedules and pricing BEFORE mutating ql.WeekendsOnly() with India holidays.
     weekend_cal = ql.WeekendsOnly()
     schedule_vectors = build_schedule_vectors("WEEKEND_ONLY", weekend_cal)
+    pricing_vectors = build_pricing_vectors("WEEKEND_ONLY", weekend_cal)
 
     bdc_data = build_business_day_vectors()
 
@@ -337,20 +604,27 @@ def main() -> None:
     for iso in india_json["holidays"]:
         india_cal.addHoliday(to_ql_date(iso))
     schedule_vectors.extend(build_schedule_vectors("IN_SAMPLE", india_cal))
+    pricing_vectors.extend(build_pricing_vectors("IN_SAMPLE", india_cal))
 
     sched_data = {
         "quantlibVersion": ql.__version__,
         "vectors": schedule_vectors,
     }
+    price_data = {
+        "quantlibVersion": ql.__version__,
+        "vectors": pricing_vectors,
+    }
 
     dc_out.write_text(json.dumps(dc_data, indent=2) + "\n", encoding="utf-8")
     bdc_out.write_text(json.dumps(bdc_data, indent=2) + "\n", encoding="utf-8")
     sched_out.write_text(json.dumps(sched_data, indent=2) + "\n", encoding="utf-8")
+    price_out.write_text(json.dumps(price_data, indent=2) + "\n", encoding="utf-8")
 
     print(
         f"Generated {len(dc_data['vectors'])} day-count vectors, "
-        f"{len(bdc_data['vectors'])} business-day vectors, and "
-        f"{len(sched_data['vectors'])} schedule vectors using QuantLib {ql.__version__}"
+        f"{len(bdc_data['vectors'])} business-day vectors, "
+        f"{len(sched_data['vectors'])} schedule vectors, and "
+        f"{len(price_data['vectors'])} pricing vectors using QuantLib {ql.__version__}"
     )
 
 
