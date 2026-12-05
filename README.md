@@ -72,7 +72,13 @@ Build the digest-pinned multi-stage Docker image (`maven@sha256:2fa8b351...` bui
 make run
 ```
 
-Measured Docker timings (`make run` on Linux/GitHub runner):
+Without Make:
+
+```bash
+docker build -t bond-pricing-engine:1.0.0 . && docker run --rm bond-pricing-engine:1.0.0
+```
+
+Measured Docker timings (`make run` on GitHub Codespaces):
 - **Cold Docker cache (`make run`):** `1m40.239s`
 - **Warm Docker cache (`make run`):** `0m5.598s`
 

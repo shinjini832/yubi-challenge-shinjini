@@ -23,7 +23,7 @@ Provides OpenAPI/Swagger UI (`/swagger-ui.html`), a single-page Explorer (`src/m
 Layered stateless Spring Boot `3.5.16` / Java 21 separates `domain`, `convention`, `calendar`, `schedule`, `pricing`, `curve`, `elasticity`, `cli`, and `api`. Dirty price computes $P = \sum_i CF_i \cdot DF(y,t_i)$ under periodic $(1+y/f)^{-ft}$, simple $(1+yt)^{-1}$, and continuous $e^{-yt}$ compounding; clean equals dirty minus accrued (`ACT/ACT ICMA` matches `QuantLib CashFlows::npv` unadjusted boundaries). `YieldSolver` pairs bracket expansion with hybrid Newton-Raphson (analytic derivative) and bisection to `1e-12` tolerance. `CurveBootstrapper` calibrates `MONOTONE_CUBIC_ZERO` and linear/log-linear curves with fixed-point refinement. `ScheduleService` caches `10,000` bundles via Caffeine, `ScheduleCacheKey`, and precomputed `ConfigurableHolidayCalendar` hashes, using `StrictMath` and `BigDecimal` (`HALF_EVEN` scale `8`).
 
 ## 5. Invariants, Concurrency & Edge Conditions
-Fifteen properties (`1,000` jqwik tries each) plus unit/edge suites verify `clean+accrued==dirty`, yield round-trip (`<1e-9`), monotonicity/convexity, zero-coupon equivalence, principal conservation, zero coupon-date accrued, finite-difference duration/DV01, Z-spread zeroing, cache transparency, and order-preserving batch error isolation. `ConcurrencyAndDeterminismInvariantTest` proves bit-identical JSON across `10,000` sequential and 16-thread runs. Adversarial cases test Feb-29/Jan-31 rolls, year-end holidays, 1-day stubs, deep-discount/negative yields, malformed inputs, and `60` QuantLib `1.38` out-of-sample vectors (`<=1e-8`).
+Fifteen invariants (13 jqwik properties at `1,000` tries each, plus determinism and cache-transparency tests) plus unit/edge suites verify `clean+accrued==dirty`, yield round-trip (`<1e-9`), monotonicity/convexity, zero-coupon equivalence, principal conservation, zero coupon-date accrued, finite-difference duration/DV01, Z-spread zeroing, cache transparency, and order-preserving batch error isolation. `ConcurrencyAndDeterminismInvariantTest` proves bit-identical JSON across `10,000` sequential and 16-thread runs. Adversarial cases test Feb-29/Jan-31 rolls, year-end holidays, 1-day stubs, deep-discount/negative yields, malformed inputs, and `60` QuantLib `1.38` out-of-sample vectors (`<=1e-8`).
 
 ## 6. Empirical Benchmarks & Performance Metrics
 Intel `i5-1335U` (12 logical cores), `15.7 GiB` RAM, Windows 11, JDK `21.0.1` (`-Xms512m -Xmx2g`; 10Y semi-annual `ACT_ACT_ICMA`, 64-bond pool; [README.md](README.md#empirical-benchmarks)):
@@ -44,7 +44,7 @@ Intel `i5-1335U` (12 logical cores), `15.7 GiB` RAM, Windows 11, JDK `21.0.1` (`
 
 **Tools:** Antigravity (Google DeepMind; model name not exposed by the host). QuantLib 1.38 served as an offline reference oracle, not an AI tool.
 
-**Validation:** QuantLib out-of-sample vectors, 15 jqwik invariants, finite-difference risk checks.
+**Validation:** QuantLib out-of-sample vectors, 15 invariant tests, finite-difference risk checks.
 
 **Bugs found in AI-generated code:**
 
