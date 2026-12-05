@@ -2,8 +2,11 @@
 
 **Submission Header:** Problem 1 - High-Precision Bond Pricing Engine
 **Candidate Name:** Shinjini Srivastava
-**Institution & Roll Identifier:** VIT | 23BCE10662
+
+**Institution & Roll Identifier:** VIT Bhopal| 23BCE10662
+
 **GitHub Repository Link:** https://github.com/shinjini832/yubi-challenge-shinjini
+
 **Target Commit Hash:** <paste exact 7-40 character SHA here>
 
 ## 1. Problem Definition
