@@ -8,7 +8,7 @@
 
 **GitHub Repository Link:** https://github.com/shinjini832/yubi-challenge-shinjini
 
-**Target Commit Hash:** <paste exact 7-40 character SHA here>
+**Target Commit Hash:** 89847ccefc6587ad612daa45b07c8f9ee5bdf31a (final code commit; the submitted commit differs only by this line)
 
 ## 1. Problem Definition
 Fixed-income pricing demands deterministic precision across varied market conventions—frequencies, odd stubs, amortizing schedules, day-count rules, holiday calendars, ex-coupon windows, `T+n` settlement, curves, and Z-spreads—at microsecond-scale batch throughput. Evaluating fractional-exponent discounting via pure `BigDecimal` Taylor series cripples speed, whereas `Math.pow`, mutable calendars, or unordered maps break cross-platform reproducibility. Evaluators require zero hardcoding across unseen term sheets and one-command execution under 3 minutes.
