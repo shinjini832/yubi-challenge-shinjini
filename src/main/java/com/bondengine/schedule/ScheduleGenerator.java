@@ -196,7 +196,8 @@ public final class ScheduleGenerator {
         LocalDate maturity = ts.maturityDate();
 
         if (ts.frequency() == Frequency.ZERO) {
-            return List.of(new PeriodSpec(dated, maturity, dated, maturity));
+            LocalDate refStart = stepMonths(maturity, -12, isEndOfMonth(maturity));
+            return List.of(new PeriodSpec(dated, maturity, refStart, maturity));
         }
 
         int months = ts.frequency().monthsPerPeriod();

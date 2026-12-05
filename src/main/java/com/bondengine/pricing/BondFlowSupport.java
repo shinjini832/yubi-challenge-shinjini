@@ -84,8 +84,8 @@ public final class BondFlowSupport {
         LocalDate[] paymentDates = new LocalDate[count];
 
         BigDecimal accrued = BigDecimal.ZERO;
-        LocalDate prevDate = settlementDate;
-        double cumulativeTime = 0.0;
+        LocalDate lastRefDate = settlementDate;
+        double refCumulativeTime = 0.0;
 
         for (int j = 0; j < count; j++) {
             ScheduledFlow sf = allFlows.get(firstFutureIdx + j);
@@ -108,10 +108,14 @@ public final class BondFlowSupport {
             amounts[j] = effectiveInterest.add(cf.principal()).doubleValue();
             paymentDates[j] = cf.paymentDate();
 
-            double dt = dayCount.yearFraction(prevDate, cf.paymentDate(), sf.refStart(), sf.refEnd());
-            cumulativeTime += dt;
-            times[j] = cumulativeTime;
-            prevDate = cf.paymentDate();
+            // Measure from the previous unadjusted coupon boundary (QuantLib CashFlows::npv convention)
+            double dt = dayCount.yearFraction(lastRefDate, cf.paymentDate(), sf.refStart(), sf.refEnd());
+            times[j] = refCumulativeTime + dt;
+
+            if (sf.refEnd().isAfter(lastRefDate) && !sf.refEnd().isAfter(cf.accrualEnd())) {
+                refCumulativeTime += dayCount.yearFraction(lastRefDate, sf.refEnd(), sf.refStart(), sf.refEnd());
+                lastRefDate = sf.refEnd();
+            }
         }
 
         return new ProjectedFlows(amounts, times, paymentDates, accrued);
